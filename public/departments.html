@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Departments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-xl font-bold text-slate-900">Departments</h1>
+          <button onclick="toggleSampleMode()" id="sampleBtn" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">
+            Preview Sample Org
+          </button>
+        </section>
+
+        <!-- Row 1: 4 Minimal-3D KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">DEPARTMENTS &amp; UNITS</p>
+              <p id="kpiDepts" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+              <p id="kpiDeptsSub" class="text-[11px] text-slate-500">0 people placed · 18 unplaced</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-blue-50 border border-blue-100 shadow-inner flex items-center justify-center text-blue-600">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">POSITIONS &amp; SEATS</p>
+              <p id="kpiPos" class="text-2xl font-bold text-slate-900 mt-0.5">0 Total</p>
+              <p id="kpiPosSub" class="text-[11px] text-slate-500">0 open · 0 filled</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-amber-50 border border-amber-100 shadow-inner flex items-center justify-center text-amber-600">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">CROSS-TEAM LINKS</p>
+              <p id="kpiLinks" class="text-2xl font-bold text-slate-900 mt-0.5">0 Active</p>
+              <p class="text-[11px] text-slate-500">Matrix &amp; advisory lines</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-teal-50 border border-teal-100 shadow-inner flex items-center justify-center text-teal-600">
+              <i data-lucide="git-fork" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">DELEGATED POWERS</p>
+              <p id="kpiDel" class="text-2xl font-bold text-slate-900 mt-0.5">4 Active</p>
+              <p class="text-[11px] text-slate-500">1 holder · Ends 11 Mar 2027</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-emerald-50 border border-emerald-100 shadow-inner flex items-center justify-center text-emerald-600">
+              <i data-lucide="key-round" class="w-5 h-5"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Collapsible Structure & Delegation Analytics -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">Structure &amp; Delegation Analytics</span>
+            <button onclick="toggleDeptAnalytics()" id="deptAnaBtn" class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-700">Hide Analytics</button>
+          </div>
+          <div id="deptAnaStrip" class="grid grid-cols-12 gap-4">
+            <div class="col-span-12 lg:col-span-6 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs"><span class="font-semibold text-slate-800">Seat &amp; Workforce Placement</span><span id="placementSummary" class="text-slate-500">0 filled · 0 open · 18 unplaced</span></div>
+              <div id="placementBar" class="h-2.5 rounded-full bg-slate-200 overflow-hidden flex"></div>
+            </div>
+            <div class="col-span-12 lg:col-span-6 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between text-xs"><span class="font-semibold text-slate-800">Delegation Validity (Muthu Kumar)</span><span class="text-emerald-700 font-semibold">Ends 11 Mar 2027</span></div>
+              <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-emerald-500" style="width:85%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Segmented Tab Pills -->
+        <section class="flex flex-wrap gap-2">
+          <button onclick="setDeptTab('DEPTS')" id="tDepts" class="px-4 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white">Departments &amp; teams</button>
+          <button onclick="setDeptTab('POSITIONS')" id="tPos" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">Positions</button>
+          <button onclick="setDeptTab('LINKS')" id="tLinks" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">Links, focus &amp; delegations</button>
+        </section>
+
+        <!-- Tab Content -->
+        <section id="tabContent"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- New Unit Modal -->
+  <div id="unitModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-3">
+      <h3 class="text-sm font-bold text-slate-900">Create Department / Unit</h3>
+      <input id="uName" placeholder="Unit Name *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <input id="uHead" placeholder="Department Head *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <input id="uSeats" type="number" value="5" placeholder="Target Seats" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('unitModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Cancel</button>
+        <button onclick="saveUnit()" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Create Unit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Position Modal -->
+  <div id="posModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-3">
+      <h3 class="text-sm font-bold text-slate-900">Add Position / Seat</h3>
+      <input id="pTitle" placeholder="Role Title *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <input id="pDept" placeholder="Department *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('posModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Cancel</button>
+        <button onclick="savePos()" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Save Position</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/departments-data.js"></script>
+  <script>
+    renderShell('/public/departments.html', 'Departments & Seats');
+    if (window.lucide) lucide.createIcons();
+
+    let activeTab = 'DEPTS';
+    let deptQuery = '';
+
+    function toggleSampleMode() {
+      window.DeptStore.toggleSample();
+      document.getElementById('sampleBtn').textContent = window.DeptStore.sampleMode ? 'Live Data' : 'Preview Sample Org';
+      renderAll();
+    }
+    function toggleDeptAnalytics() {
+      const strip = document.getElementById('deptAnaStrip');
+      const hidden = strip.classList.toggle('hidden');
+      document.getElementById('deptAnaBtn').textContent = hidden ? 'Show Analytics' : 'Hide Analytics';
+    }
+    function setDeptTab(t) {
+      activeTab = t;
+      document.getElementById('tDepts').className = t === 'DEPTS' ? 'px-4 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white' : 'px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600';
+      document.getElementById('tPos').className = t === 'POSITIONS' ? 'px-4 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white' : 'px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600';
+      document.getElementById('tLinks').className = t === 'LINKS' ? 'px-4 py-2 rounded-full text-xs font-semibold bg-slate-900 text-white' : 'px-4 py-2 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600';
+      renderAll();
+    }
+    function saveUnit() {
+      const name = document.getElementById('uName').value.trim();
+      const head = document.getElementById('uHead').value.trim();
+      const seats = parseInt(document.getElementById('uSeats').value || '5', 10);
+      if (!name) return;
+      window.DeptStore.departments.push({ id: `u-${Date.now()}`, name, head: head || 'TARCIN Admin', targetSeats: seats, filled: 0, color: '#2563eb' });
+      document.getElementById('uName').value = '';
+      document.getElementById('unitModal').classList.add('hidden');
+      renderAll();
+    }
+    function savePos() {
+      const title = document.getElementById('pTitle').value.trim();
+      const dept = document.getElementById('pDept').value.trim();
+      if (!title) return;
+      window.DeptStore.positions.push({ id: `p-${Date.now()}`, title, dept: dept || 'General', status: 'Open', member: null });
+      document.getElementById('pTitle').value = '';
+      document.getElementById('posModal').classList.add('hidden');
+      renderAll();
+    }
+    function togglePos(id) {
+      const p = window.DeptStore.positions.find((x) => x.id === id);
+      if (!p) return;
+      if (p.status === 'Open') { p.status = 'Filled'; p.member = 'Karthikeyan S'; }
+      else { p.status = 'Open'; p.member = null; }
+      renderAll();
+    }
+    function addLink() {
+      const h = document.getElementById('lHost').value;
+      const l = document.getElementById('lTarget').value;
+      const t = document.getElementById('lType').value;
+      if (!h || !l || h === l) return;
+      window.DeptStore.links.push({ id: `lk-${Date.now()}`, host: h, target: l, type: t });
+      renderAll();
+    }
+    function removeLink(id) {
+      window.DeptStore.links = window.DeptStore.links.filter((x) => x.id !== id);
+      renderAll();
+    }
+    function grantDelegation() {
+      const person = document.getElementById('dPerson').value;
+      const perm = document.getElementById('dPerm').value;
+      const scope = document.getElementById('dScope').value;
+      const days = parseInt(document.getElementById('dDays').value || '30', 10);
+      window.DeptStore.delegations.unshift({ id: `d-${Date.now()}`, person, permission: perm, scope, ends: `${days} days`, daysLeft: days });
+      renderAll();
+    }
+    function endDelegation(id) {
+      window.DeptStore.delegations = window.DeptStore.delegations.filter((x) => x.id !== id);
+      renderAll();
+    }
+
+    function renderAll() {
+      const depts = window.DeptStore.departments;
+      const pos = window.DeptStore.positions;
+      const links = window.DeptStore.links;
+      const dels = window.DeptStore.delegations;
+      const placed = depts.reduce((a, d) => a + d.filled, 0);
+      const openPos = pos.filter((p) => p.status === 'Open').length;
+      const filledPos = pos.filter((p) => p.status === 'Filled').length;
+
+      document.getElementById('kpiDepts').textContent = depts.length;
+      document.getElementById('kpiDeptsSub').textContent = `${placed} people placed · ${Math.max(0, 18 - placed)} unplaced`;
+      document.getElementById('kpiPos').textContent = `${pos.length} Total`;
+      document.getElementById('kpiPosSub').textContent = `${openPos} open · ${filledPos} filled`;
+      document.getElementById('kpiLinks').textContent = `${links.length} Active`;
+      document.getElementById('kpiDel').textContent = `${dels.length} Active`;
+      document.getElementById('placementSummary').textContent = `${filledPos} filled · ${openPos} open · ${Math.max(0, 18 - placed)} unplaced`;
+
+      const container = document.getElementById('tabContent');
+
+      if (activeTab === 'DEPTS') {
+        const filtered = depts.filter((d) => d.name.toLowerCase().includes(deptQuery.toLowerCase()));
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <input value="${deptQuery}" oninput="deptQuery=this.value; renderAll()" placeholder="Department, team or head" class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs outline-none w-full max-w-xs" />
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-500">${depts.length} departments · ${placed} people placed</span>
+                <button onclick="document.getElementById('unitModal').classList.remove('hidden')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+ New unit</button>
+              </div>
+            </div>
+            ${filtered.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${filtered.map((d) => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center"><span class="font-bold text-sm text-slate-900">${d.name}</span><span class="text-xs text-slate-500">Head: ${d.head}</span></div>
+                <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-blue-600" style="width:${Math.round((d.filled / (d.targetSeats || 1)) * 100)}%"></div></div>
+                <p class="text-[11px] text-slate-500">${d.filled} / ${d.targetSeats} seats filled</p>
+              </div>`).join('')}</div>` : '<p class="text-center text-xs text-slate-400 py-10">No departments have been set up yet.</p>'}
+          </div>`;
+      } else if (activeTab === 'POSITIONS') {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-slate-700">Positions ${pos.length} total · ${openPos} open · ${filledPos} filled</span>
+              <button onclick="document.getElementById('posModal').classList.remove('hidden')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+ New position</button>
+            </div>
+            ${pos.length ? `<div class="space-y-2">${pos.map((p) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <div><p class="font-semibold text-xs">${p.title}</p><p class="text-[11px] text-slate-500">${p.dept} ${p.member ? `· ${p.member}` : ''}</p></div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'Filled' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${p.status}</span>
+                  <button onclick="togglePos('${p.id}')" class="px-2.5 py-1 rounded border border-slate-200 bg-white text-[11px]">${p.status === 'Open' ? 'Assign' : 'Vacate'}</button>
+                </div>
+              </div>`).join('')}</div>` : '<p class="text-center text-xs text-slate-400 py-10">No positions yet. Add one to track who holds which role and which roles are open.</p>'}
+          </div>`;
+      } else {
+        const unitOpts = depts.length ? depts.map((d) => `<option>${d.name}</option>`).join('') : '<option>AI & ML</option><option>Engineering</option>';
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <div><h3 class="text-sm font-bold text-slate-900">Cross-team links</h3><p class="text-xs text-slate-500">Units that work together outside the reporting tree.</p></div>
+              <div class="flex flex-wrap gap-2">
+                <select id="lHost" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">${unitOpts}</select>
+                <select id="lTarget" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"><option>Engineering</option><option>AI & ML</option></select>
+                <select id="lType" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"><option>Matrix line</option><option>Sprint Pod</option><option>Advisory</option></select>
+                <button onclick="addLink()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+ Link</button>
+              </div>
+              ${links.length ? `<div class="flex flex-wrap gap-2 pt-1">${links.map((lk) => `<span class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs text-teal-800 flex items-center gap-2">${lk.host} ⇄ ${lk.target} · ${lk.type} <button onclick="removeLink('${lk.id}')" class="text-rose-600 font-bold">×</button></span>`).join('')}</div>` : '<p class="text-xs text-slate-400">No cross-team links yet.</p>'}
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <div><h3 class="text-sm font-bold text-slate-900">Delegated responsibilities</h3><p class="text-xs text-slate-500">Let someone review, assign or approve within one department, team or project. Each delegation ends on its own after the days you set.</p></div>
+              <div class="flex flex-wrap gap-2">
+                <select id="dPerson" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">${window.DeptStore.people.map((p) => `<option>${p}</option>`).join('')}</select>
+                <select id="dPerm" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"><option>Review worklogs</option><option>Review attendance</option><option>Assign tasks</option><option>Mentor interns</option><option>Approve leaves</option></select>
+                <select id="dScope" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs"><option>everywhere</option><option>In a department</option><option>In a project</option></select>
+                <input id="dDays" type="number" value="30" class="w-20 px-3 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                <button onclick="grantDelegation()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">Grant</button>
+              </div>
+              <div class="space-y-2 pt-2">
+                ${dels.map((d) => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="text-xs font-semibold text-slate-900">${d.person} · <span class="text-blue-600">${d.permission}</span></p>
+                      <p class="text-[11px] text-slate-500">${d.scope} · ends ${d.ends}</p>
+                    </div>
+                    <button onclick="endDelegation('${d.id}')" class="px-3 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-medium hover:bg-rose-50">End now</button>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

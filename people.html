@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran — Workforce Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden">
+          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5" id="tabs">
+              <button onclick="filterRole('ALL')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white">Everyone 8</button>
+              <button onclick="filterRole('EMPLOYEE')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Employees 1</button>
+              <button onclick="filterRole('INTERN')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Interns 3</button>
+              <button onclick="filterRole('MENTOR')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Mentors 2</button>
+              <button onclick="filterRole('NO_MENTOR')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700">Interns without a mentor 1</button>
+            </div>
+            <input id="searchInput" oninput="renderTable()" placeholder="Name, email or skill" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs outline-none" />
+          </div>
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+              <tr><th class="py-2.5 px-4">Person</th><th class="py-2.5 px-4">Role</th><th class="py-2.5 px-4">Domain</th><th class="py-2.5 px-4">Mentor</th><th class="py-2.5 px-4">Status</th></tr>
+            </thead>
+            <tbody id="peopleBody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script>
+    renderShell('people.html', 'Workforce Directory');
+    let currentRole = 'ALL';
+    const people = [
+      { name: 'TARCIN Admin', email: 'ceo@tarcin.in', role: 'ADMIN', domain: 'Executive', mentor: '—', status: 'Active' },
+      { name: 'QA HR', email: 'qa.hr@tarcin.in', role: 'HR', domain: 'Operations', mentor: '—', status: 'Invite pending' },
+      { name: 'QA Mentor', email: 'qa.mentor@tarcin.in', role: 'MENTOR', domain: 'Enterprise', mentor: '—', status: 'Invite pending' },
+      { name: 'QA Mentor 2', email: 'qa.mentor2@tarcin.in', role: 'MENTOR', domain: 'Enterprise', mentor: '—', status: 'Invite pending' },
+      { name: 'QA Intern', email: 'qa.intern@tarcin.in', role: 'INTERN', domain: 'Web Development', mentor: 'QA Mentor', status: 'Invite pending' },
+      { name: 'QA Intern 2', email: 'qa.intern2@tarcin.in', role: 'INTERN', domain: 'AI / ML', mentor: 'QA Mentor', status: 'Invite pending' },
+      { name: 'QA Intern 3', email: 'qa.intern3@tarcin.in', role: 'INTERN', domain: 'Data Science', mentor: 'No mentor · assign', status: 'Invite pending' },
+      { name: 'QA Intern 4', email: 'qa.intern4@tarcin.in', role: 'EMPLOYEE', domain: 'Cybersecurity', mentor: 'QA Mentor 2', status: 'Active' }
+    ];
+    function filterRole(r) { currentRole = r; renderTable(); }
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const rows = people.filter(p => (currentRole === 'ALL' || (currentRole === 'NO_MENTOR' ? p.mentor.includes('No mentor') : p.role === currentRole)) && (p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q)));
+      document.getElementById('peopleBody').innerHTML = rows.map(p => `
+        <tr class="border-b border-slate-100">
+          <td class="py-3 px-4 font-semibold">${p.name}<div class="text-[11px] font-normal text-slate-500">${p.email}</div></td>
+          <td class="py-3 px-4">${p.role}</td>
+          <td class="py-3 px-4 text-slate-600">${p.domain}</td>
+          <td class="py-3 px-4 ${p.mentor.includes('No mentor') ? 'text-amber-700 font-semibold' : 'text-slate-600'}">${p.mentor}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] ${p.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${p.status}</span></td>
+        </tr>`).join('');
+    }
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Projects & Execution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-5">
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">Projects &amp; Execution</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Organization project delivery, daily log activity, and active blockers</p>
+          </div>
+          <a href="/projects.html" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Projects Portfolio
+          </a>
+        </section>
+
+        <!-- Section 1: Organization Execution Health -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4 text-blue-600"></i>
+                <h2 class="text-sm font-bold text-slate-900">Organization Execution Health</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">HEALTHY</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">↗ +100% Delivery Growth</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">Organization delivered 4 work items this week vs 0 last week (+100% throughput momentum). Company delivery throughput is accelerating.</p>
+            </div>
+            <div class="flex gap-4 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div><p class="text-[10px] text-slate-400 font-semibold">LAST 7D</p><p class="font-bold text-slate-900">4 closed</p></div>
+              <div class="border-l border-slate-200 pl-4"><p class="text-[10px] text-slate-400 font-semibold">PRIOR 7D</p><p class="font-bold text-slate-900">0 closed</p></div>
+            </div>
+          </div>
+
+          <!-- 5 Inner KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-bold text-slate-400">EXECUTION HEALTH</p><p class="text-2xl font-bold text-slate-900 mt-0.5">100</p></div>
+              <div class="h-11 w-11 rounded-full p-1 flex items-center justify-center" style="background:conic-gradient(#10b981 100%, #d1fae5 0%)"><div class="h-full w-full rounded-full bg-white flex items-center justify-center text-[10px] font-bold text-emerald-700">100%</div></div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-bold text-slate-400">PEOPLE IN SCOPE</p><p class="text-2xl font-bold text-slate-900 mt-0.5">19</p></div>
+              <div class="w-16 h-9"><canvas id="peopleSpark"></canvas></div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-bold text-slate-400">CHECKED IN</p><p class="text-2xl font-bold text-slate-900 mt-0.5">0</p></div>
+              <div class="h-11 w-11 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-600"><i data-lucide="user-check" class="w-4 h-4"></i></div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-bold text-slate-400">CLOSED THE DAY</p><p class="text-2xl font-bold text-slate-900 mt-0.5">0</p></div>
+              <div class="h-11 w-11 rounded-full bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+              <div><p class="text-[10px] font-bold text-slate-400">BLOCKED PEOPLE</p><p class="text-2xl font-bold text-slate-900 mt-0.5">0</p></div>
+              <div class="h-11 w-11 rounded-full bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600"><i data-lucide="shield-alert" class="w-4 h-4"></i></div>
+            </div>
+          </div>
+
+          <!-- 14-Day Delivery Velocity -->
+          <div class="pt-2 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-slate-900">14-Day Delivery Velocity</span>
+                <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px]">
+                  <button onclick="setVelMode('AREA')" id="vArea" class="px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-medium shadow-2xs">Area Curve</button>
+                  <button onclick="setVelMode('BAR')" id="vBar" class="px-2.5 py-0.5 rounded-md text-slate-600">Daily Bars</button>
+                </div>
+              </div>
+              <span class="text-xs text-slate-500">4 items closed over the past 14 days</span>
+            </div>
+            <div class="h-[170px]"><canvas id="velocityChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Section 2: 3-Column Risk & Blocker Strip -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
+            <div class="flex justify-between items-center"><h3 class="text-xs font-bold text-slate-900">Blocker Aging</h3><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-semibold">0 active</span></div>
+            <div class="space-y-1.5 text-[11px] text-slate-600">
+              <div class="flex justify-between"><span>3+ days</span><span>0</span></div>
+              <div class="h-1.5 rounded-full bg-slate-100"></div>
+              <div class="flex justify-between"><span>1–2 days</span><span>0</span></div>
+              <div class="h-1.5 rounded-full bg-slate-100"></div>
+              <div class="flex justify-between"><span>today</span><span>0</span></div>
+              <div class="h-1.5 rounded-full bg-slate-100"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
+            <div class="flex justify-between items-center"><h3 class="text-xs font-bold text-slate-900">At-Risk Teams</h3><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">All Teams Nominal</span></div>
+            <p class="text-xs text-slate-500 pt-2">No team is currently flagged.</p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
+            <div class="flex justify-between items-center"><h3 class="text-xs font-bold text-slate-900">At-Risk Projects (0)</h3><a href="/projects.html" class="text-[11px] text-blue-600 font-medium hover:underline">View all</a></div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">1 Active · On Track</span>
+            <p class="text-xs text-slate-500">0 active projects are currently blocked or overdue.</p>
+          </div>
+        </section>
+
+        <!-- Section 3: Connected Capacity & Commitment Planner -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Connected Capacity &amp; Commitment Planner <span id="capShowing" class="ml-2 text-xs font-normal text-slate-500">Showing 9 of 18 operational contributors</span></h2>
+              <p class="text-xs text-slate-500">Compare workload, availability, skills, and project commitments across your entire operational scope.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="cadreSelect" onchange="renderPlanner()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-700">
+                <option value="ALL">All Cadres</option>
+                <option value="Employee">Employee</option>
+                <option value="Intern">Intern</option>
+                <option value="Mentor">Mentor</option>
+              </select>
+              <input id="capSearch" oninput="renderPlanner()" placeholder="Filter by name, skill, project..." class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs outline-none" />
+            </div>
+          </div>
+
+          <!-- Collapsible Capacity & Skill Distribution -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-800">Capacity &amp; Skill Distribution</span>
+              <button onclick="toggleCapAna()" id="capAnaBtn" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700">Hide Analytics</button>
+            </div>
+            <div id="capAnaStrip" class="grid grid-cols-12 gap-4">
+              <div class="col-span-12 lg:col-span-6 h-[130px]"><canvas id="capStackedChart"></canvas></div>
+              <div class="col-span-12 lg:col-span-6 h-[130px]"><canvas id="skillPoolChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Capacity & Skill Chips -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1.5" id="capPills"></div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]" id="skillPills"></div>
+          </div>
+
+          <!-- Contributor Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-4 font-medium">Contributor</th>
+                  <th class="py-2.5 px-4 font-medium">Capacity</th>
+                  <th class="py-2.5 px-4 font-medium">Open Load</th>
+                  <th class="py-2.5 px-4 font-medium">Availability</th>
+                  <th class="py-2.5 px-4 font-medium">Projects &amp; Skills</th>
+                  <th class="py-2.5 px-4 font-medium text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="capTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Assign Work Modal -->
+  <div id="assignModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-3">
+      <h3 class="text-sm font-bold text-slate-900" id="assignModalTitle">Assign Work</h3>
+      <input id="assignTaskTitle" placeholder="Task / Project Title *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('assignModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Cancel</button>
+        <button onclick="confirmAssignWork()" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Assign</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/execution-data.js"></script>
+  <script src="/public/js/execution-visuals.js"></script>
+  <script>
+    renderShell('/public/projects-execution.html', 'Projects & Execution');
+    if (window.lucide) lucide.createIcons();
+
+    let velMode = 'AREA';
+    let capFilter = 'Overloaded';
+    let skillFilter = null;
+    let assignTargetId = null;
+
+    function setVelMode(m) {
+      velMode = m;
+      document.getElementById('vArea').className = m === 'AREA' ? 'px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-medium shadow-2xs' : 'px-2.5 py-0.5 rounded-md text-slate-600';
+      document.getElementById('vBar').className = m === 'BAR' ? 'px-2.5 py-0.5 rounded-md bg-white text-slate-900 font-medium shadow-2xs' : 'px-2.5 py-0.5 rounded-md text-slate-600';
+      window.ExecutionVisuals.renderVelocity(velMode, window.ExecutionStore.velocity14d);
+    }
+    function toggleCapAna() {
+      const hidden = document.getElementById('capAnaStrip').classList.toggle('hidden');
+      document.getElementById('capAnaBtn').textContent = hidden ? 'Show Analytics' : 'Hide Analytics';
+    }
+    function openAssignModal(id, name) {
+      assignTargetId = id;
+      document.getElementById('assignModalTitle').textContent = `Assign Work to ${name}`;
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+    function confirmAssignWork() {
+      const title = document.getElementById('assignTaskTitle').value.trim() || 'QA Test Project';
+      window.ExecutionStore.assignWork(assignTargetId, title);
+      document.getElementById('assignTaskTitle').value = '';
+      document.getElementById('assignModal').classList.add('hidden');
+      renderPlanner();
+    }
+
+    function renderPlanner() {
+      const all = window.ExecutionStore.contributors;
+      window.ExecutionVisuals.renderCapacityStacked(all);
+      window.ExecutionVisuals.renderSkillPool(all);
+
+      const capBands = ['All', 'Overloaded', 'Heavy', 'Balanced', 'Available', 'Leave (14d)'];
+      document.getElementById('capPills').innerHTML = capBands.map((b) => {
+        const cnt = b === 'All' ? all.length : all.filter((c) => c.capacity === b).length;
+        return `<button onclick="capFilter='${b}'; renderPlanner()" class="px-3 py-1 rounded-full text-xs font-medium ${capFilter === b ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">${b} ${cnt}</button>`;
+      }).join('');
+
+      const skills = ['mernstack', 'React', 'Python', 'Java', 'Javascript', 'MERN Stack'];
+      document.getElementById('skillPills').innerHTML = `<span class="text-slate-400 font-semibold mr-1">Skill:</span>` + skills.map((s) => `
+        <button onclick="skillFilter = skillFilter==='${s}' ? null : '${s}'; renderPlanner()" class="px-2.5 py-0.5 rounded-full border ${skillFilter === s ? 'bg-blue-50 border-blue-400 text-blue-700 font-semibold' : 'bg-white border-slate-200 text-slate-600'}">${s}</button>`).join('');
+
+      const cadre = document.getElementById('cadreSelect').value;
+      const q = document.getElementById('capSearch').value.toLowerCase();
+      const filtered = all.filter((c) => {
+        if (capFilter !== 'All' && c.capacity !== capFilter) return false;
+        if (cadre !== 'ALL' && c.cadre !== cadre) return false;
+        if (skillFilter && !c.skills.includes(skillFilter)) return false;
+        if (q && !(`${c.name} ${c.skills.join(' ')} ${c.project}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('capShowing').textContent = `Showing ${filtered.length} of ${all.length} operational contributors`;
+      document.getElementById('capTableBody').innerHTML = filtered.map((c) => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+          <td class="py-3 px-4 font-semibold text-slate-900">${c.name} <span class="text-[11px] font-normal text-slate-400">· ${c.cadre}</span></td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${c.capacity === 'Overloaded' ? 'bg-rose-50 text-rose-700' : 'bg-sky-50 text-sky-700'}">${c.capacity}</span></td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold w-12">${c.openLoad} open</span>
+              <div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full ${c.openLoad >= 5 ? 'bg-rose-500' : 'bg-blue-600'}" style="width:${Math.min(100, c.openLoad * 10)}%"></div></div>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-emerald-700 font-medium">${c.availability}</td>
+          <td class="py-3 px-4"><div class="flex flex-wrap gap-1">${c.skills.map((s) => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] text-slate-600">${s}</span>`).join('')}</div></td>
+          <td class="py-3 px-4 text-right"><button onclick="openAssignModal('${c.id}', '${c.name}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-medium">+ Assign Work</button></td>
+        </tr>`).join('');
+    }
+
+    window.ExecutionVisuals.renderPeopleSpark();
+    window.ExecutionVisuals.renderVelocity(velMode, window.ExecutionStore.velocity14d);
+    renderPlanner();
+  </script>
+</body>
+</html>

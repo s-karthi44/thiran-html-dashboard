@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran — Employees Today</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden">
+          <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+            <h1 class="text-base font-bold">Employees today</h1>
+            <a href="people.html" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Directory</a>
+          </div>
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+              <tr><th class="py-2.5 px-4">EMPLOYEE</th><th class="py-2.5 px-4">DEPARTMENT</th><th class="py-2.5 px-4">DAILY ATTENDANCE</th><th class="py-2.5 px-4">WORKLOG STATUS</th><th class="py-2.5 px-4">TASK EXECUTION</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-100"><td class="py-3 px-4 font-semibold">jeeva (jj4068358@gmail.com)</td><td class="py-3 px-4">No department</td><td class="py-3 px-4">Not checked in</td><td class="py-3 px-4">No plan yet</td><td class="py-3 px-4 font-semibold">9 active</td></tr>
+              <tr class="border-b border-slate-100"><td class="py-3 px-4 font-semibold">QA Intern 4 (qa.intern4@tarcin.in)</td><td class="py-3 px-4">Cybersecurity</td><td class="py-3 px-4 text-emerald-700 font-medium">Checked in</td><td class="py-3 px-4">Morning Plan</td><td class="py-3 px-4 font-semibold">2 active</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script>renderShell('employees.html', 'Employees Today');</script>
+</body>
+</html>

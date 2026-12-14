@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Executive Briefs & Reports</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-5">
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] text-slate-400 font-medium">Command Center &gt;</p>
+            <h1 class="text-xl font-bold text-slate-900">Executive Briefs &amp; Reports</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Leadership intelligence briefs, performance evaluations, mentor assessments, and daily operational logs.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="/analytics.html" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">Workforce Analytics</a>
+            <a href="/index.html" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Command Center</a>
+          </div>
+        </section>
+
+        <!-- Context-Aware Top KPI Row -->
+        <section id="kpiRow"></section>
+
+        <!-- 8 Underline Navigation Tabs -->
+        <section class="flex flex-wrap gap-1 border-b border-slate-200" id="reportTabs"></section>
+
+        <!-- Tab-Native Workspace -->
+        <section id="reportBody"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- JSON / Daily Log Inspector Drawer -->
+  <div id="jsonDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="jsonDrawerBody" class="space-y-3 overflow-y-auto"></div>
+    <button onclick="document.getElementById('jsonDrawer').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close</button>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/reports-data.js"></script>
+  <script src="/public/js/reports-visuals.js"></script>
+  <script>
+    renderShell('/public/executive-reports.html', 'Executive Briefs & Reports');
+    if (window.lucide) lucide.createIcons();
+
+    let activeTab = 'Executive Briefs';
+    const TAB_LIST = ['Performance', 'Assessments', 'HOD Reports', 'Archive', 'Ops Summary', 'SLA Breaches', 'Daily History', 'Executive Briefs'];
+
+    function setTab(t) { activeTab = t; renderReports(); }
+
+    function exportHealthCsv() {
+      const csv = 'Metric,Value\nActive Workforce,18\nDelivery Health,100%\nPending Decisions,4\n7-Day Approved Tasks,0\n';
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'thiran-workforce-health.csv';
+      a.click();
+    }
+
+    function generateBrief() {
+      window.ReportsStore.briefGenerated = true;
+      renderReports();
+    }
+
+    function confirmArchiveBrief() {
+      window.ReportsStore.archive.unshift({
+        id: `REP-${Date.now().toString().slice(-3)}`,
+        type: 'CEO_STRATEGIC_WEEKLY_BRIEF',
+        cycle: '2026-W51',
+        owner: 'Chief Executive Officer',
+        status: 'SENT',
+        payload: { health: 100, workforce: 18, confirmedAt: new Date().toISOString() },
+      });
+      activeTab = 'Archive';
+      renderReports();
+    }
+
+    function openJsonDrawer(id) {
+      const r = window.ReportsStore.archive.find((x) => x.id === id);
+      if (!r) return;
+      document.getElementById('jsonDrawerBody').innerHTML = `
+        <div class="border-b border-slate-200 pb-2"><p class="text-sm font-bold">${r.type}</p><p class="text-xs text-slate-500">${r.cycle} · ${r.owner}</p></div>
+        <pre class="p-3 rounded-xl bg-slate-950 text-emerald-300 text-[11px] overflow-x-auto">${JSON.stringify(r.payload, null, 2)}</pre>
+        ${r.status === 'DRAFT' ? `<button onclick="window.ReportsStore.archive.find(x=>x.id==='${r.id}').status='SENT'; document.getElementById('jsonDrawer').classList.add('hidden'); renderReports();" class="w-full py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Mark as Sent</button>` : ''}`;
+      document.getElementById('jsonDrawer').classList.remove('hidden');
+    }
+
+    function renderReports() {
+      const st = window.ReportsStore;
+
+      // Context-Aware Top KPI Row
+      const kpiEl = document.getElementById('kpiRow');
+      if (activeTab === 'Executive Briefs') {
+        kpiEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-blue-600 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">ACTIVE WORKFORCE</p><p class="text-2xl font-bold mt-0.5">18</p><p class="text-[11px] text-slate-500">10 staff · 8 interns</p></div>
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-emerald-500 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">DELIVERY HEALTH SCORE</p><p class="text-2xl font-bold mt-0.5">100%</p><p class="text-[11px] text-slate-500">Across 0 units · 0 blockers</p></div>
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="activity" class="w-5 h-5"></i></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-amber-500 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">PENDING DECISIONS</p><p class="text-2xl font-bold mt-0.5">4</p><a href="/decisions.html" class="text-[11px] text-blue-600 font-medium hover:underline">Open Decision Hub ↗</a></div>
+              <div class="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="gavel" class="w-5 h-5"></i></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-emerald-500 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">7-DAY APPROVED TASKS</p><p class="text-2xl font-bold mt-0.5">0</p><p class="text-[11px] text-slate-500">Verified execution output</p></div>
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+            </div>
+          </div>`;
+      } else {
+        const draftCnt = st.archive.filter((a) => a.status === 'DRAFT').length;
+        kpiEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-blue-600 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">TOTAL EVALUATIONS</p><p class="text-2xl font-bold mt-0.5">0</p><p class="text-[11px] text-slate-500">Weekly evaluation records in scope</p></div>
+              <div class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-emerald-500 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">AVERAGE PERFORMANCE SCORE</p><p class="text-2xl font-bold mt-0.5">0/10</p><p class="text-[11px] text-slate-500">Aggregate rubric score</p></div>
+              <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 border-b-[3px] border-b-amber-500 p-4 hover:-translate-y-0.5 transition flex justify-between items-center">
+              <div><p class="text-[10px] font-bold text-slate-400">PENDING REPORT DRAFTS</p><p class="text-2xl font-bold mt-0.5">${draftCnt}</p><p class="text-[11px] text-slate-500">Awaiting sign-off &amp; dispatch</p></div>
+              <div class="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="send" class="w-5 h-5"></i></div>
+            </div>
+          </div>`;
+      }
+
+      // Tabs
+      document.getElementById('reportTabs').innerHTML = TAB_LIST.map((t) => `
+        <button onclick="setTab('${t}')" class="px-3.5 py-2.5 text-xs font-medium border-b-2 transition ${activeTab === t ? 'border-blue-600 text-blue-700 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-900'}">${t}</button>`).join('');
+
+      const body = document.getElementById('reportBody');
+
+      if (activeTab === 'Executive Briefs') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div><p class="text-xs font-bold text-slate-800">LEADERSHIP BRIEFINGS &amp; RELATED INTELLIGENCE</p><p class="text-[11px] text-slate-500">Synthesized directly from active organizational records.</p></div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportHealthCsv()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Export Health CSV</button>
+                <a href="/analytics.html" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Analytics</a>
+                <a href="/public/org-structure.html" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium hover:bg-slate-50">Org Structure</a>
+                <a href="/decisions.html" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Decision Hub</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4">
+              <div class="col-span-12 lg:col-span-7 rounded-2xl bg-white border-2 border-blue-500 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-900">EXECUTIVE BRIEFING SUMMARY</span><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold">EXECUTIVE REVIEW &amp; CONFIRMATION</span></div>
+                  <button onclick="generateBrief()" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs">Refresh</button>
+                </div>
+                ${st.briefGenerated ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200"><p class="font-bold text-emerald-900">1. Delivery Momentum</p><p class="text-emerald-700 mt-1">100% Health · 4 items closed this week (+100% growth).</p></div>
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200"><p class="font-bold text-amber-900">2. Attention Items</p><p class="text-amber-700 mt-1">7 SLA Flags &amp; 4 Overdue Certificates require triage.</p></div>
+                    <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200"><p class="font-bold text-blue-900">3. Cohort &amp; Mentor Span</p><p class="text-blue-700 mt-1">18 Active personnel mapped across 4 Mentors.</p></div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-bold text-slate-900">4. Recommended Sign-Offs</p><p class="text-slate-600 mt-1">Review 4 pending executive decisions &amp; HOD dispatches.</p></div>
+                  </div>
+                  <button onclick="confirmArchiveBrief()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Confirm &amp; Archive Brief (2026-W51)</button>
+                ` : `<div class="py-10 text-center"><button onclick="generateBrief()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 shadow-sm">Generate Strategic Briefing</button></div>`}
+              </div>
+
+              <div class="col-span-12 lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+                <div class="flex justify-between items-center"><h3 class="text-xs font-bold text-slate-900">Org Pulse Radar &amp; Dispatch Readiness</h3><span class="text-[10px] text-slate-500">1 Sent · ${st.archive.filter(a=>a.status==='DRAFT').length} Drafts · 7 SLA</span></div>
+                <div class="h-[220px]"><canvas id="execRadarChart"></canvas></div>
+              </div>
+            </div>
+          </div>`;
+        window.ReportsVisuals.renderExecRadar();
+      } else if (activeTab === 'Ops Summary') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div class="rounded-xl bg-white border border-slate-200 p-3.5"><p class="text-[10px] font-bold text-slate-400">ACTIVE INTERNS</p><p class="text-xl font-bold mt-1">8</p></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3.5"><p class="text-[10px] font-bold text-rose-600">INACTIVE (14D)</p><p class="text-xl font-bold text-rose-600 mt-1">6</p></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3.5"><p class="text-[10px] font-bold text-amber-600">OPS BLOCKERS</p><p class="text-xl font-bold text-amber-600 mt-1">3</p></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3.5"><p class="text-[10px] font-bold text-emerald-600">CONVERSION REVIEWS</p><p class="text-xl font-bold text-emerald-600 mt-1">0</p></div>
+              <div class="rounded-xl bg-white border border-slate-200 p-3.5"><p class="text-[10px] font-bold text-amber-600">PENDING CERTS</p><p class="text-xl font-bold text-amber-600 mt-1">4</p></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3"><h3 class="text-sm font-bold">Cohort Pipeline &amp; Aging</h3><div class="h-[140px]"><canvas id="opsCohortChart"></canvas></div></div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3"><h3 class="text-sm font-bold">Mentor Workload</h3><div class="h-[180px]"><canvas id="opsMentorChart"></canvas></div></div>
+            </div>
+          </div>`;
+        window.ReportsVisuals.renderOpsCharts(st.mentorWorkload);
+      } else if (activeTab === 'SLA Breaches') {
+        const remCerts = st.overdueCerts.filter((c) => !c.issued).length;
+        const remMentors = st.idleMentors.filter((m) => !m.nudged).length;
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3"><canvas id="slaDonut" width="44" height="44"></canvas><div><p class="text-xs font-bold text-slate-900">OPERATIONAL SLA COMPLIANCE</p><p class="text-[11px] text-slate-500">${remCerts} Overdue Certs · ${remMentors} Idle Mentor Reviews</p></div></div>
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">${remCerts + remMentors} Attention Items</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-900">Overdue Certificates (${remCerts})</h3>
+                ${st.overdueCerts.map((c) => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs"><span><strong>${c.name}</strong><div class="text-[10px] text-slate-500">${c.domain}</div></span>${c.issued ? '<span class="text-emerald-600 font-semibold">Issued</span>' : `<button onclick="window.ReportsStore.overdueCerts.find(x=>x.id==='${c.id}').issued=true; renderReports();" class="px-2.5 py-1 rounded bg-blue-600 text-white text-[11px]">Issue Cert</button>`}</div>`).join('')}
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-900">Unreviewed Submissions &gt;48h (0)</h3>
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium text-center">All submissions reviewed within 48h SLA</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-slate-900">Aging Blockers &gt;48h (${remMentors})</h3>
+                ${st.idleMentors.map((m) => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs"><span><strong>${m.name}</strong><div class="text-[10px] text-slate-500">${m.detail}</div></span>${m.nudged ? '<span class="text-emerald-600 font-semibold">Nudged</span>' : `<button onclick="window.ReportsStore.idleMentors.find(x=>x.id==='${m.id}').nudged=true; renderReports();" class="px-2.5 py-1 rounded bg-rose-600 text-white text-[11px]">Nudge Mentor</button>`}</div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+        window.ReportsVisuals.renderSlaDonut(remCerts, remMentors);
+      } else if (activeTab === 'Archive') {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center"><h3 class="text-sm font-bold">Compiled Report Archive (${st.archive.length})</h3><button onclick="renderReports()" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">Compile Drafts</button></div>
+            <table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr><th class="py-2.5 px-4">Type</th><th class="py-2.5 px-4">Cycle</th><th class="py-2.5 px-4">Owner</th><th class="py-2.5 px-4">Status</th><th class="py-2.5 px-4 text-right">Action</th></tr></thead><tbody>${st.archive.map((a) => `<tr class="border-b border-slate-100"><td class="py-2.5 px-4 font-semibold">${a.type}</td><td class="py-2.5 px-4">${a.cycle}</td><td class="py-2.5 px-4">${a.owner}</td><td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${a.status === 'SENT' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${a.status}</span></td><td class="py-2.5 px-4 text-right"><button onclick="openJsonDrawer('${a.id}')" class="text-blue-600 font-medium hover:underline">View JSON</button></td></tr>`).join('')}</tbody></table>
+          </div>`;
+      } else if (activeTab === 'HOD Reports') {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+            <div class="flex justify-between items-center"><h3 class="text-sm font-bold">HOD Weekly Dispatch</h3><button onclick="window.ReportsStore.hodColleges[0].sent=true; renderReports();" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Send All HOD Reports</button></div>
+            ${st.hodColleges.map((c) => `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs"><div><p class="font-bold text-slate-900">${c.name}</p><p class="text-slate-500">${c.depts} dept · ${c.interns} interns</p></div><span class="px-2.5 py-1 rounded-full font-semibold ${c.sent ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${c.sent ? 'Sent' : 'Draft Ready'}</span></div>`).join('')}
+          </div>`;
+      } else if (activeTab === 'Daily History') {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+            <table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr><th class="py-2.5 px-4">CONTRIBUTOR</th><th class="py-2.5 px-4">Log Date</th><th class="py-2.5 px-4">DAILY LOOP STATUS</th><th class="py-2.5 px-4">WORK OUTCOMES &amp; ITEMS</th></tr></thead><tbody>${st.dailyLogs.map((d) => `<tr class="border-b border-slate-100"><td class="py-3 px-4 font-semibold">${d.name} (${d.role})</td><td class="py-3 px-4">${d.date}</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">${d.status} · ${d.done}</span></td><td class="py-3 px-4 text-slate-600">${d.items.join(' · ')}</td></tr>`).join('')}</tbody></table>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm font-bold">${activeTab}</h3>
+              <button onclick="window.ReportsStore.rubricPreview = !window.ReportsStore.rubricPreview; renderReports();" class="px-3 py-1 rounded-full bg-slate-100 text-xs font-medium">${st.rubricPreview ? 'Live Scope (0)' : 'Preview Rubric Distribution'}</button>
+            </div>
+            ${st.rubricPreview ? `<div class="h-[200px]"><canvas id="rubricChart"></canvas></div>` : `<p class="text-center text-xs text-slate-400 py-8">No data available</p>`}
+          </div>`;
+        if (st.rubricPreview) window.ReportsVisuals.renderRubricHistogram();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    renderReports();
+  </script>
+</body>
+</html>

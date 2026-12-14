@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran — HR Operations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <div class="rounded-xl bg-white border border-slate-200 p-5 space-y-3">
+          <h2 class="text-sm font-bold">Single-Step Leave Approval Queue</h2>
+          <div id="hrLeaves" class="space-y-2"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script>
+    renderShell('hr.html', 'HR Operations');
+    const leaves = [
+      { id: 'LV-101', name: 'QA Intern 2 · Casual Leave (14 Dec)', status: 'PENDING' },
+      { id: 'LV-102', name: 'QA Intern 3 · College/Exam (18 Dec)', status: 'PENDING' }
+    ];
+    function setL(id, st) { leaves.find(l => l.id === id).status = st; renderL(); }
+    function renderL() {
+      document.getElementById('hrLeaves').innerHTML = leaves.map(l => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+          <span class="font-semibold text-xs">${l.name}</span>
+          ${l.status === 'PENDING' ? `<div class="flex gap-2"><button onclick="setL('${l.id}','APPROVED')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs">Approve</button><button onclick="setL('${l.id}','REJECTED')" class="px-2.5 py-1 rounded bg-rose-600 text-white text-xs">Reject</button></div>` : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-xs">${l.status}</span>`}
+        </div>`).join('');
+    }
+    renderL();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Admin Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <!-- Hero -->
+        <section class="rounded-xl bg-white border border-slate-200 border-t-4 border-t-blue-600 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-bold text-slate-900">Good Morning, TARCIN</h1>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">Admin Console</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Live system data</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Executive operations, workforce health, and Chart.js visual analytics</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="hr.html" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white text-xs font-medium">Applications</a>
+            <a href="people.html" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">People Directory</a>
+            <a href="employees.html" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-medium">Employees Today</a>
+          </div>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="people.html" class="rounded-xl bg-white border border-slate-200 p-4 hover:border-blue-300">
+            <div class="flex items-center justify-between"><span class="text-xs text-slate-500">People</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">+12.5% ↑</span></div>
+            <p class="text-2xl font-bold text-slate-900 mt-1">19</p>
+            <p class="text-[11px] text-slate-400">Active workforce</p>
+          </a>
+          <a href="hr.html" class="rounded-xl bg-white border border-slate-200 p-4 hover:border-blue-300">
+            <div class="flex items-center justify-between"><span class="text-xs text-slate-500">Applications</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">+8.2% ↑</span></div>
+            <p class="text-2xl font-bold text-slate-900 mt-1">8</p>
+            <p class="text-[11px] text-slate-400">8 approved · 0 pending</p>
+          </a>
+          <a href="decisions.html" class="rounded-xl bg-white border border-slate-200 p-4 hover:border-blue-300">
+            <div class="flex items-center justify-between"><span class="text-xs text-slate-500">Decisions waiting</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700">-4.2% ↓</span></div>
+            <p class="text-2xl font-bold text-slate-900 mt-1">3</p>
+            <p class="text-[11px] text-slate-400">Executive &amp; HR queue</p>
+          </a>
+          <a href="org-execution.html" class="rounded-xl bg-white border border-slate-200 p-4 hover:border-blue-300">
+            <div class="flex items-center justify-between"><span class="text-xs text-slate-500">Execution Health</span><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">100%</span></div>
+            <p class="text-2xl font-bold text-slate-900 mt-1">4</p>
+            <p class="text-[11px] text-slate-400">Closed last 7 days</p>
+          </a>
+        </section>
+
+        <!-- Chart.js Grid -->
+        <section class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 lg:col-span-6 rounded-xl bg-white border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Attendance &amp; Check-Ins (Chart.js)</h3>
+            <div class="h-[220px]"><canvas id="attChart"></canvas></div>
+          </div>
+          <div class="col-span-12 lg:col-span-6 rounded-xl bg-white border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">7-Stage Task Pipeline (Chart.js)</h3>
+            <div class="h-[220px]"><canvas id="taskChart"></canvas></div>
+          </div>
+          <div class="col-span-12 lg:col-span-6 rounded-xl bg-white border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Domain Coverage (Chart.js)</h3>
+            <div class="h-[220px]"><canvas id="domainChart"></canvas></div>
+          </div>
+          <div class="col-span-12 lg:col-span-6 rounded-xl bg-white border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Cohort XP Growth (Chart.js)</h3>
+            <div class="h-[220px]"><canvas id="xpChart"></canvas></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="fixed bottom-3 right-4 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-700 flex items-center gap-1.5">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    renderShell('index.html', 'Admin Console');
+    new Chart(document.getElementById('attChart'), {
+      type: 'bar',
+      data: {
+        labels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
+        datasets: [
+          { label: 'Hours Worked', data: [7.5, 8, 6.5, 7.8, 6.2, 4], backgroundColor: '#2563eb', borderRadius: 6 },
+          { label: 'Check-Ins', data: [9, 10, 8, 9, 8, 6], backgroundColor: '#10b981', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+    new Chart(document.getElementById('taskChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['To Do', 'In Progress', 'Blocked', 'Needs Revision', 'In Revision', 'Submitted', 'Approved'],
+        datasets: [{ data: [8, 12, 3, 2, 3, 5, 15], backgroundColor: ['#64748b', '#3b82f6', '#ef4444', '#f59e0b', '#a855f7', '#06b6d4', '#10b981'] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '62%' }
+    });
+    new Chart(document.getElementById('domainChart'), {
+      type: 'bar',
+      data: {
+        labels: ['AI / ML', 'Data Science', 'Cybersecurity', 'Web Dev'],
+        datasets: [
+          { label: 'Interns', data: [2, 1, 1, 1], backgroundColor: '#2563eb', borderRadius: 6 },
+          { label: 'Mentors', data: [1, 1, 1, 1], backgroundColor: '#10b981', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+    new Chart(document.getElementById('xpChart'), {
+      type: 'line',
+      data: {
+        labels: ['W1', 'W2', 'W3', 'W4', 'W5'],
+        datasets: [{ label: 'Cumulative XP', data: [50, 150, 310, 860, 1050], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.12)', fill: true, tension: 0.4 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+// Data Adapter for /api/workspace/transitions & /api/workforce/promote
+window.TransitionsStore = {
+  transitions: [
+    {
+      id: 'TR-101',
+      member: 'QA Intern',
+      currentRole: 'INTERN',
+      targetRole: 'Associate Software Engineer',
+      department: 'Web Development (Full Stack)',
+      supervisor: 'QA Mentor',
+      stage: 4,
+      pct: 75,
+      openTasks: 2,
+      projects: 1,
+      reportees: 0,
+      checklist: [
+        { label: 'Review internship tasks & evaluation evidence', done: true },
+        { label: 'Issue & confirm Offer Letter', done: true },
+        { label: 'Confirm department & reporting assignment', done: true },
+        { label: 'Executive Sign-Off & Role Activation', done: false },
+      ],
+    },
+    {
+      id: 'TR-102',
+      member: 'QA Intern 3',
+      currentRole: 'INTERN',
+      targetRole: 'Data Analyst',
+      department: 'Data Science',
+      supervisor: 'QA Mentor 2',
+      stage: 2,
+      pct: 35,
+      openTasks: 1,
+      projects: 0,
+      reportees: 0,
+      checklist: [
+        { label: 'Review internship tasks & evaluation evidence', done: true },
+        { label: 'Issue & confirm Offer Letter', done: false },
+        { label: 'Confirm department & reporting assignment', done: false },
+        { label: 'Executive Sign-Off & Role Activation', done: false },
+      ],
+    },
+  ],
+  handovers: [],
+  applications: [],
+  programmes: [],
+  checklists: [],
+};

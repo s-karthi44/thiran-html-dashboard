@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Thiran by Tarcin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .kpi-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; cursor: pointer; }
+    .kpi-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08); border-color: #93C5FD !important; }
+    .kpi-lift .hover-hint { opacity: 0; transition: opacity 0.15s ease; }
+    .kpi-lift:hover .hover-hint { opacity: 1; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0 transition-all duration-200"></aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar (64px) -->
+      <header class="h-16 bg-white border-b border-slate-200/80 sticky top-0 z-30 px-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button onclick="toggleSidebar()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Toggle Sidebar">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs text-slate-500 w-full max-w-md">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <input type="text" placeholder="Search people, projects, tasks, or type a command..." class="bg-transparent border-none outline-none text-xs text-slate-700 placeholder:text-slate-400 w-full" />
+            <kbd class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold rounded bg-white border border-slate-200 text-slate-500 shrink-0">⌘ K</kbd>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button class="relative p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-4 min-w-[16px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">2</span>
+          </button>
+          <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Messages">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+          </button>
+          <div class="hidden sm:flex items-center gap-2.5 pl-3 ml-1 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">T</div>
+          </div>
+          <button class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition" title="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <!-- Row 1: Greeting Hero Banner + Collapsible Integrity Brief -->
+        <section class="space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Good Afternoon, TARCIN</h1>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">Admin Console</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Live system data
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">
+                Mon, 14 Dec, 2026 · 3:15 pm IST · Organization health, admissions, supervisor assignments &amp; audit alerts (last 90 days).
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="/public/guided-transitions.html" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition">Applications</a>
+              <button onclick="showToast('Quick Add Entry modal ready')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition">Add Entry</button>
+              <a href="/public/workforce-directory.html" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition">People Directory</a>
+              <button onclick="showToast('Announcements synced')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition">Announcements</button>
+            </div>
+          </div>
+
+          <!-- Collapsible PLATFORM INTEGRITY BRIEF Strip -->
+          <div class="kpi-lift bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <button onclick="toggleIntegrityBrief()" class="w-full px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition text-left">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="text-xs font-extrabold tracking-wider text-slate-900 uppercase">PLATFORM INTEGRITY BRIEF</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">System Admin</span>
+                <span class="text-xs text-slate-500">Account approvals, active system alerts, and operational readiness checks.</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="hover-hint text-[11px] font-semibold text-blue-600">Details →</span>
+                <i id="integrityChevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+              </div>
+            </button>
+            <div id="integrityBody" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/70 space-y-1">
+                <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Account &amp; Admissions</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">8 of 8 candidate applications approved (100% conversion). Zero pending onboarding blockers.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200/70 space-y-1">
+                <div class="text-[11px] font-bold text-blue-800 flex items-center gap-1.5"><i data-lucide="users" class="w-3.5 h-3.5"></i> Workforce Readiness</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">19 active personnel in scope (11 staff, 8 interns). 3 interns currently need domain assignment. <a href="#domain-coverage" class="font-bold text-blue-700 underline">Review →</a></p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-1">
+                <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Escalation &amp; SLA Queue</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">3 high-severity idle mentor reviews pending for 4 days across QA Mentor, QA Mentor 2, and Muthu Kumar. <a href="/public/decisions.html" class="font-bold text-amber-800 underline">Open →</a></p>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200/70 space-y-1">
+                <div class="text-[11px] font-bold text-rose-800 flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> System Stability (24h)</div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">52 active application error events logged in the last 24 hours across 2 recurring clusters; core APIs remain operational.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: 6-Card 2-Column Visual Cockpit (Exact Reference Layout) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Card 1 (6 Cols): Org Health Radar -->
+          <div onclick="openDetailDrawer('readiness')" class="lg:col-span-6 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Org Health Radar</h2>
+                <p class="text-[11px] text-slate-500">Multi-axis performance index</p>
+              </div>
+              <span class="hover-hint text-[11px] font-semibold text-blue-600">Score Breakdown ↗</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-2">
+              <div class="sm:col-span-4 space-y-3">
+                <div>
+                  <span class="text-4xl font-extrabold text-slate-900 tracking-tight">82</span>
+                  <span class="text-sm font-semibold text-slate-400">/ 100</span>
+                </div>
+                <div class="flex items-center gap-3 text-[11px]">
+                  <span class="flex items-center gap-1.5 text-slate-700 font-medium"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Score</span>
+                  <span class="flex items-center gap-1.5 text-slate-500 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Target</span>
+                </div>
+              </div>
+              <div class="sm:col-span-8 h-[180px]">
+                <canvas id="orgHealthRadarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 (6 Cols): Workforce Waffle Matrix -->
+          <a href="/public/workforce-directory.html" class="lg:col-span-6 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Workforce Waffle Matrix</h2>
+                <p class="text-[11px] text-slate-500">19 active team members &amp; domain status</p>
+              </div>
+              <span class="hover-hint text-[11px] font-semibold text-blue-600">Directory ↗</span>
+            </div>
+            <div id="waffleMatrixGrid" class="flex flex-wrap gap-2 py-1"></div>
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-semibold"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Staff (11)</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200 font-semibold"><span class="w-2 h-2 rounded-full bg-teal-500"></span>Interns (8)</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Needs Domain (3)</span>
+            </div>
+          </a>
+
+          <!-- Card 3 (6 Cols): 24h System Error Spike Bars -->
+          <div onclick="openDetailDrawer('issues')" class="lg:col-span-6 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">24h System Error Spike Bars</h2>
+                <p class="text-[11px] text-slate-500">Hourly error distribution (52 active alerts, last 24h)</p>
+              </div>
+              <span id="issuesPillBadge" class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 shrink-0"><span id="issuesKpiCount">52</span> active alerts</span>
+            </div>
+            <div class="relative h-[135px]">
+              <canvas id="hourlyErrorChart"></canvas>
+              <span class="absolute top-2 left-[40%] px-2 py-0.5 rounded bg-white border border-slate-200 shadow-xs text-[10px] font-bold text-slate-700 pointer-events-none">10:19 AM</span>
+            </div>
+          </div>
+
+          <!-- Card 4 (6 Cols): Application-to-Domain Flow -->
+          <div onclick="openDetailDrawer('applications')" class="lg:col-span-6 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Application-to-Domain Flow</h2>
+                <p class="text-[11px] text-slate-500">Admissions to mentorship mapping</p>
+              </div>
+              <span class="hover-hint text-[11px] font-semibold text-blue-600">Details →</span>
+            </div>
+            <div class="py-2">
+              <svg viewBox="0 0 520 110" class="w-full h-[115px]">
+                <path d="M 105 55 C 145 55, 145 55, 185 55" stroke="#93C5FD" stroke-width="14" fill="none" />
+                <path d="M 270 50 C 310 50, 310 28, 355 28" stroke="#A7F3D0" stroke-width="10" fill="none" />
+                <path d="M 270 60 C 310 60, 310 82, 355 82" stroke="#FDE68A" stroke-width="7" fill="none" />
+                <path d="M 435 28 C 460 28, 460 55, 480 55" stroke="#DDD6FE" stroke-width="8" fill="none" />
+                <path d="M 435 82 C 460 82, 460 55, 480 55" stroke="#FBCFE8" stroke-width="5" fill="none" />
+                <rect x="10" y="41" width="95" height="28" rx="14" fill="#DBEAFE" stroke="#93C5FD" />
+                <text x="57" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">8 Candidates</text>
+                <rect x="180" y="41" width="90" height="28" rx="14" fill="#D1FAE5" stroke="#6EE7B7" />
+                <text x="225" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">8 Approved</text>
+                <rect x="330" y="14" width="110" height="26" rx="13" fill="#FEF3C7" stroke="#FCD34D" />
+                <text x="385" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">5 Domain Assigned</text>
+                <rect x="340" y="69" width="95" height="26" rx="13" fill="#FEF9C3" stroke="#FDE047" />
+                <text x="387" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#854D0E">3 Unassigned</text>
+                <rect x="455" y="41" width="60" height="28" rx="14" fill="#F3E8FF" stroke="#D8B4FE" />
+                <text x="485" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#6B21A8">3 Mentors</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Card 5 (6 Cols): Domain Coverage (Donut) -->
+          <div id="domain-coverage" class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Domain Coverage</h2>
+                <p class="text-[11px] text-slate-500">Approved interns &amp; available mentors by technical domain</p>
+              </div>
+              <a href="/public/departments.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View domains →</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
+              <div class="sm:col-span-6 h-[130px] relative">
+                <canvas id="domainCoverageDonut"></canvas>
+              </div>
+              <div class="sm:col-span-6 space-y-2 text-xs">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span class="font-semibold text-slate-800">AI / ML</span><span class="text-[11px] text-slate-400 ml-auto">2 interns, 1 mentor</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span><span class="font-semibold text-slate-800">Web Development</span><span class="text-[11px] text-slate-400 ml-auto">2 interns, 1 mentor</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span class="font-semibold text-slate-800">Data Science</span><span class="text-[11px] text-slate-400 ml-auto">1 intern, 1 mentor</span></div>
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="font-semibold text-slate-600">Unassigned</span><span class="text-[11px] text-slate-400 ml-auto">3 interns</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 (6 Cols): SLA Escalation Timeline -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">SLA Escalation Timeline</h2>
+                <p class="text-[11px] text-slate-500">3 pending supervisor reviews exceeding SLA limit</p>
+              </div>
+              <a href="/public/decisions.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View decisions →</a>
+            </div>
+            <div class="relative pt-10 pb-6 px-2">
+              <!-- Callout Labels -->
+              <div class="grid grid-cols-3 gap-2 mb-4 text-[10px]">
+                <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                  <div class="font-bold text-slate-900">QA Mentor 2</div>
+                  <div class="text-slate-500">IDLE MENTOR REVIEW</div>
+                  <div class="font-bold text-rose-600">High, 4d</div>
+                </div>
+                <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                  <div class="font-bold text-slate-900">QA Mentor</div>
+                  <div class="text-slate-500">IDLE MENTOR REVIEW</div>
+                  <div class="font-bold text-rose-600">High, 4d</div>
+                </div>
+                <div class="p-2 rounded-lg bg-rose-50/70 border border-rose-200/80">
+                  <div class="font-bold text-slate-900">Muthu Kumar</div>
+                  <div class="text-slate-500">IDLE MENTOR REVIEW</div>
+                  <div class="font-bold text-rose-600">High, 4d</div>
+                </div>
+              </div>
+              <!-- Timeline Axis -->
+              <div class="relative h-1 bg-slate-200 rounded-full">
+                <div class="absolute left-[72%] -top-1 w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-100"></div>
+                <div class="absolute left-[78%] -top-1 w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-100"></div>
+                <div class="absolute left-[84%] -top-1 w-3 h-3 rounded-full bg-rose-500 ring-4 ring-rose-100"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-2">
+                <span>0d</span><span>1d</span><span>2d</span><span>3d</span><span class="text-rose-600 font-bold">4d (Pending)</span><span>5d</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: 2-Column Visual Analytics Grid (7 Cols Left + 5 Cols Right) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left (7 Cols): System Alert Trend & Needs Your Attention -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
+                  <i data-lucide="activity" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900">System Alert Trend &amp; Uptime</h2>
+                  <p id="actionItemsSubtitle" class="text-[11px] text-slate-500">Last 7 days · 52 active alerts in 24h vs 59 action items</p>
+                </div>
+              </div>
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+                <button id="btn7D" onclick="switchTrendRange('7D')" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold transition">7D</button>
+                <button id="btn90D" onclick="switchTrendRange('90D')" class="px-3 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900 transition">90D</button>
+              </div>
+            </div>
+
+            <div class="h-[220px]">
+              <canvas id="homeAlertComboChart"></canvas>
+            </div>
+
+            <!-- Compact Actionable Triage Footer -->
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">Needs your attention</span>
+                <span id="actionItemsBadge" class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">59 action items</span>
+              </div>
+              <div id="attentionList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Right (5 Cols): 2 Stacked Visual Cards -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Top-Right: Workforce & Attention Mix -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i>
+                  <h2 class="text-sm font-bold text-slate-900">Workforce &amp; Attention Mix</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">19 Active</span>
+              </div>
+              <p class="text-[11px] text-slate-500">Live split across staff, interns, approvals &amp; 24h alerts</p>
+
+              <!-- Proportional Color-Block Strip -->
+              <div class="h-7 rounded-xl overflow-hidden flex gap-0.5 bg-slate-100 p-0.5">
+                <div class="bg-blue-600 rounded-l-lg" style="width: 15%" title="Staff: 11"></div>
+                <div class="bg-emerald-500" style="width: 11%" title="Interns: 8"></div>
+                <div class="bg-amber-500" style="width: 5%" title="Approvals: 3"></div>
+                <div class="bg-rose-500 rounded-r-lg" style="width: 69%" title="24h Alerts: 52"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Staff</span><span class="font-bold text-slate-900">11</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Interns</span><span class="font-bold text-slate-900">8</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Approvals</span><span class="font-bold text-slate-900">3</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-rose-500"></span>24h Alerts</span><span class="font-bold text-slate-900">52</span></div>
+              </div>
+            </div>
+
+            <!-- Bottom-Right: Application Pipeline (Centered Tapered Funnel) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="filter" class="w-4 h-4 text-blue-600"></i>
+                  <h2 class="text-sm font-bold text-slate-900">Application Pipeline</h2>
+                </div>
+                <a href="/public/guided-transitions.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View applications →</a>
+              </div>
+              <p class="text-[11px] text-slate-500">Current candidate status across all recorded applications</p>
+
+              <div class="space-y-2.5 pt-1">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="font-medium text-slate-700">All candidates</span><span class="font-bold text-slate-900">8</span></div>
+                  <div class="h-3 rounded-full bg-slate-100 overflow-hidden flex justify-center">
+                    <div class="h-full w-full rounded-full bg-blue-600"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="font-medium text-slate-700">Approved</span><span class="font-bold text-emerald-700">8</span></div>
+                  <div class="h-3 rounded-full bg-slate-100 overflow-hidden flex justify-center">
+                    <div class="h-full w-full rounded-full bg-emerald-500"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="font-medium text-slate-500">Awaiting review</span><span class="font-bold text-amber-600">0</span></div>
+                  <div class="h-3 rounded-full bg-amber-50 border border-amber-200/60"></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="font-medium text-slate-500">Rejected</span><span class="font-bold text-rose-600">0</span></div>
+                  <div class="h-3 rounded-full bg-rose-50 border border-rose-200/60"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 4: Domain coverage (6 Cols) + Review turnaround (6 Cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left (6 Cols): Domain coverage -->
+          <div id="domain-coverage" class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+                  <h2 class="text-sm font-bold text-slate-900">Domain coverage</h2>
+                </div>
+                <a href="/public/departments.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View domains →</a>
+              </div>
+              <p class="text-[11px] text-slate-500">Approved interns and available mentors by technical domain.</p>
+
+              <!-- Actionable Amber Alert Strip -->
+              <div id="unassignedDomainBanner" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FEFCE8] border border-[#FDE68A] text-xs text-amber-900">
+                <span class="flex items-center gap-2 font-medium">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                  <span id="unassignedDomainText">3 interns have no domain</span>
+                </span>
+                <button onclick="toggleAssignDomainPopover()" class="font-bold text-amber-800 hover:text-amber-950 underline underline-offset-2">Review</button>
+              </div>
+
+              <!-- Inline Assign Domain Popover -->
+              <div id="assignDomainPopover" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                  <span>Quick Assign Domain</span>
+                  <button onclick="toggleAssignDomainPopover()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                </div>
+                <div id="unassignedInternList" class="space-y-1.5"></div>
+              </div>
+
+              <!-- 3-Domain Staffing Ratio Bar -->
+              <div class="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-slate-700">3 Active Domains (5 Interns · 3 Mentors)</span>
+                  <span class="text-slate-400">3 Empty · 3 Unassigned</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-200 overflow-hidden flex gap-0.5">
+                  <div class="bg-emerald-500 h-full" style="width: 55%"></div>
+                  <div class="bg-slate-300 h-full" style="width: 22%"></div>
+                  <div class="bg-amber-400 h-full" style="width: 23%"></div>
+                </div>
+              </div>
+
+              <!-- 3 Active Domain Rows -->
+              <div id="domainRows" class="space-y-3 pt-1"></div>
+            </div>
+
+            <p class="text-[11px] text-slate-400 pt-2 border-t border-slate-100">
+              Showing 3 domains with current staffing. 3 configured domains have no interns or mentors.
+            </p>
+          </div>
+
+          <!-- Right (6 Cols): Review turnaround -->
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+                  <h2 class="text-sm font-bold text-slate-900">Review turnaround</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px]">
+                    <button id="slaLiveBtn" onclick="setSlaMode('live')" class="px-2 py-0.5 rounded-md bg-white text-slate-800 font-bold shadow-xs">Live (0)</button>
+                    <button id="slaPreviewBtn" onclick="setSlaMode('preview')" class="px-2 py-0.5 rounded-md text-slate-500 font-medium hover:text-slate-800">Preview SLA Target</button>
+                  </div>
+                  <a href="/public/executive-reports.html" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View reviews →</a>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500">Average time from submission to review during the last 90 days.</p>
+
+              <!-- Visual SLA Turnaround Gauge + Empty-Period State -->
+              <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex flex-col sm:flex-row items-center gap-5 my-auto">
+                <div class="relative w-28 h-28 shrink-0 flex items-center justify-center bg-white rounded-2xl border border-slate-200/80 shadow-xs">
+                  <svg class="w-22 h-22 -rotate-90" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#E2E8F0" stroke-width="7" />
+                    <circle id="slaArcCircle" cx="40" cy="40" r="32" fill="none" stroke="#10B981" stroke-width="7" stroke-dasharray="0 201" stroke-linecap="round" class="transition-all duration-300" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="slaValueText" class="text-base font-extrabold text-slate-900 leading-none">0.0h</span>
+                    <span class="text-[9px] font-semibold text-slate-400 mt-1">48h SLA Target</span>
+                  </div>
+                </div>
+                <div id="slaMessageBox" class="text-xs text-slate-500 leading-relaxed">
+                  No submitted work was reviewed during this period. New reviews will appear here automatically.
+                </div>
+              </div>
+            </div>
+
+            <p id="slaFooterText" class="text-[11px] text-slate-400 pt-2 border-t border-slate-100">
+              Based on 0 completed reviews in the selected period.
+            </p>
+          </div>
+        </section>
+
+        <!-- Row 5: Full-Width Recent activity Card (12 Cols) -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="history" class="w-4 h-4 text-indigo-600"></i>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Recent activity</h2>
+                <p class="text-[11px] text-slate-500">Latest recorded administrative and system changes.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div id="activityFilterPills" class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+                <button onclick="filterActivity('all')" data-act="all" class="act-pill px-2.5 py-1 rounded-lg bg-slate-900 text-white font-semibold">All</button>
+                <button onclick="filterActivity('user')" data-act="user" class="act-pill px-2.5 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900">User</button>
+                <button onclick="filterActivity('workforce')" data-act="workforce" class="act-pill px-2.5 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900">Workforce</button>
+                <button onclick="filterActivity('system')" data-act="system" class="act-pill px-2.5 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900">System</button>
+              </div>
+              <button onclick="openAuditDrawer()" class="text-xs font-semibold text-blue-600 hover:text-blue-700">View audit log →</button>
+            </div>
+          </div>
+
+          <div id="recentActivityTimeline" class="relative pl-5 space-y-3 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- System Audit Log Drawer -->
+  <div id="auditDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+            <h3 class="text-base font-bold text-slate-900">System Audit Log</h3>
+          </div>
+          <button onclick="closeAuditDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <input id="auditSearch" oninput="renderAuditDrawerList()" type="text" placeholder="Search audit events or actors..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+        <div id="auditDrawerList" class="space-y-2.5"></div>
+      </div>
+      <button onclick="closeAuditDrawer()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 mt-4">Close Audit Log</button>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Synced Pill -->
+  <div class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-lg text-xs font-medium text-slate-600">
+    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    All changes synced
+  </div>
+
+  <!-- Toast -->
+  <div id="homeToast" class="hidden fixed bottom-14 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl"></div>
+
+  <!-- Reusable Right-Hand Detail & Description Drawer -->
+  <div id="home-detail-drawer" onclick="if(event.target===this) closeDetailDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex justify-end">
+    <div id="home-detail-panel" class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto transform transition-transform duration-200">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <h3 id="drawerTitle" class="text-base font-bold text-slate-900">Details</h3>
+          <button onclick="closeDetailDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="drawerBody" class="space-y-4"></div>
+      </div>
+      <div id="drawerFooter" class="pt-4 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/home-data.js"></script>
+  <script src="/public/js/home-visuals.js"></script>
+  <script>
+    function toggleSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      if (sb) sb.classList.toggle('md:hidden');
+    }
+
+    function toggleIntegrityBrief() {
+      const body = document.getElementById('integrityBody');
+      const chev = document.getElementById('integrityChevron');
+      body.classList.toggle('hidden');
+      chev.classList.toggle('rotate-180');
+    }
+
+    function switchTrendRange(range) {
+      document.getElementById('btn7D').className = range === '7D'
+        ? 'px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold transition'
+        : 'px-3 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900 transition';
+      document.getElementById('btn90D').className = range === '90D'
+        ? 'px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold transition'
+        : 'px-3 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900 transition';
+      window.HomeVisuals.renderComboTrend(range);
+    }
+
+    function renderAttentionList() {
+      const list = document.getElementById('attentionList');
+      const clusters = window.HomeStore.attentionClusters;
+      list.innerHTML = clusters.map(c => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border ${c.resolved ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50/80 border-slate-200/80'}">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full ${c.resolved ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+            <div>
+              <div class="text-xs font-bold text-slate-800 ${c.resolved ? 'line-through opacity-60' : ''}">${c.title}</div>
+              <div class="text-[11px] text-slate-500">${c.lastSeen}</div>
+            </div>
+          </div>
+          ${c.resolved
+            ? `<span class="text-[11px] font-bold text-emerald-700 px-2.5 py-1 rounded-lg bg-emerald-100">Resolved ✓</span>`
+            : `<button onclick="resolveCluster('${c.id}')" class="text-xs font-semibold text-blue-600 hover:text-blue-700 px-2.5 py-1 rounded-lg hover:bg-blue-50 transition">Resolve error logs →</button>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function resolveCluster(id) {
+      const item = window.HomeStore.attentionClusters.find(c => c.id === id);
+      if (item && !item.resolved) {
+        item.resolved = true;
+        window.HomeStore.systemIssues.actionItems = Math.max(0, window.HomeStore.systemIssues.actionItems - 1);
+        document.getElementById('actionItemsBadge').textContent = `${window.HomeStore.systemIssues.actionItems} action items`;
+        document.getElementById('actionItemsSubtitle').textContent = `Last 7 days · 52 active alerts in 24h vs ${window.HomeStore.systemIssues.actionItems} action items`;
+        renderAttentionList();
+        showToast('Error cluster marked resolved');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('homeToast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    let activeActivityFilter = 'all';
+
+    function renderDomainCoverage() {
+      const { domains, unassignedInterns } = window.HomeStore.domainCoverage;
+      const banner = document.getElementById('unassignedDomainBanner');
+      const text = document.getElementById('unassignedDomainText');
+      if (unassignedInterns.length === 0) {
+        banner.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800';
+        text.textContent = 'All interns have an assigned domain';
+      } else {
+        text.textContent = `${unassignedInterns.length} interns have no domain`;
+      }
+
+      document.getElementById('domainRows').innerHTML = domains.map(d => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-800">${d.name}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">${d.ratio}</span>
+            </div>
+            <span class="text-[11px] text-slate-500">${d.interns} intern${d.interns > 1 ? 's' : ''} · ${d.mentors} mentor</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-500" style="width: ${d.pct}%"></div>
+            </div>
+            <span class="text-[10px] font-semibold text-emerald-700 shrink-0">Mentor assigned</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('unassignedInternList').innerHTML = unassignedInterns.length === 0
+        ? `<div class="text-[11px] text-slate-500">No unassigned interns remaining.</div>`
+        : unassignedInterns.map(u => `
+          <div class="flex items-center justify-between gap-2 text-xs bg-white p-2 rounded-lg border border-slate-200">
+            <span class="font-medium text-slate-800">${u.name}</span>
+            <button onclick="assignDomainToIntern('${u.id}')" class="px-2 py-1 rounded bg-blue-600 text-white text-[10px] font-semibold hover:bg-blue-700">Assign AI / ML</button>
+          </div>
+        `).join('');
+    }
+
+    function toggleAssignDomainPopover() {
+      document.getElementById('assignDomainPopover').classList.toggle('hidden');
+    }
+
+    function assignDomainToIntern(id) {
+      const idx = window.HomeStore.domainCoverage.unassignedInterns.findIndex(u => u.id === id);
+      if (idx > -1) {
+        window.HomeStore.domainCoverage.unassignedInterns.splice(idx, 1);
+        window.HomeStore.domainCoverage.domains[0].interns += 1;
+        renderDomainCoverage();
+        showToast('Domain assigned');
+      }
+    }
+
+    function setSlaMode(mode) {
+      const arc = document.getElementById('slaArcCircle');
+      const val = document.getElementById('slaValueText');
+      const msg = document.getElementById('slaMessageBox');
+      const foot = document.getElementById('slaFooterText');
+      const liveBtn = document.getElementById('slaLiveBtn');
+      const prevBtn = document.getElementById('slaPreviewBtn');
+
+      if (mode === 'preview') {
+        arc.setAttribute('stroke-dasharray', '145 201');
+        val.textContent = '18.4h';
+        msg.textContent = 'SLA Benchmark Preview: Average review turnaround is well within the 48h target window.';
+        foot.textContent = 'Previewing 48h SLA benchmark target (live count: 0 completed reviews).';
+        prevBtn.className = 'px-2 py-0.5 rounded-md bg-white text-slate-800 font-bold shadow-xs';
+        liveBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 font-medium hover:text-slate-800';
+      } else {
+        arc.setAttribute('stroke-dasharray', '0 201');
+        val.textContent = '0.0h';
+        msg.textContent = 'No submitted work was reviewed during this period. New reviews will appear here automatically.';
+        foot.textContent = 'Based on 0 completed reviews in the selected period.';
+        liveBtn.className = 'px-2 py-0.5 rounded-md bg-white text-slate-800 font-bold shadow-xs';
+        prevBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 font-medium hover:text-slate-800';
+      }
+    }
+
+    function filterActivity(cat) {
+      activeActivityFilter = cat;
+      document.querySelectorAll('.act-pill').forEach(b => {
+        b.className = b.dataset.act === cat
+          ? 'act-pill px-2.5 py-1 rounded-lg bg-slate-900 text-white font-semibold'
+          : 'act-pill px-2.5 py-1 rounded-lg text-slate-600 font-medium hover:text-slate-900';
+      });
+      renderRecentActivity();
+    }
+
+    function renderRecentActivity() {
+      const items = window.HomeStore.recentActivity.filter(a => activeActivityFilter === 'all' || a.category === activeActivityFilter);
+      document.getElementById('recentActivityTimeline').innerHTML = items.map(a => {
+        const isMentor = a.role === 'MENTOR';
+        const dotCls = isMentor ? 'bg-indigo-600 ring-indigo-100' : 'bg-teal-600 ring-teal-100';
+        const badgeCls = isMentor ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-teal-50 text-teal-700 border-teal-200';
+        return `
+          <div class="relative flex flex-wrap items-center justify-between gap-2 pl-3 py-1.5 rounded-xl hover:bg-slate-50 transition">
+            <span class="absolute -left-[18px] w-3 h-3 rounded-full ${dotCls} ring-4"></span>
+            <div class="space-y-0.5">
+              <div class="text-xs font-bold text-slate-900">${a.title}</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <span>${a.actor}</span>
+                <span class="px-1.5 py-0.2 rounded border text-[9px] font-bold ${badgeCls}">${a.role}</span>
+                <span>· ${a.category}</span>
+              </div>
+            </div>
+            <span class="text-[11px] text-slate-400 font-medium">${a.timestamp}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAuditDrawer() {
+      document.getElementById('auditDrawer').classList.remove('hidden');
+      renderAuditDrawerList();
+    }
+    function closeAuditDrawer() { document.getElementById('auditDrawer').classList.add('hidden'); }
+    function renderAuditDrawerList() {
+      const q = (document.getElementById('auditSearch').value || '').toLowerCase();
+      const items = window.HomeStore.recentActivity.filter(a => a.title.toLowerCase().includes(q) || a.actor.toLowerCase().includes(q));
+      document.getElementById('auditDrawerList').innerHTML = items.map(a => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
+          <div class="font-bold text-slate-900">${a.title}</div>
+          <div class="flex justify-between text-[11px] text-slate-500">
+            <span>${a.actor} (${a.role})</span>
+            <span>${a.timestamp}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDetailDrawer(type) {
+      const drawer = document.getElementById('home-detail-drawer');
+      const title = document.getElementById('drawerTitle');
+      const body = document.getElementById('drawerBody');
+      const footer = document.getElementById('drawerFooter');
+
+      if (type === 'readiness') {
+        title.textContent = 'Org Readiness Score Breakdown';
+        body.innerHTML = `
+          <p class="text-xs text-slate-600 leading-relaxed">Measures overall operational health across candidate admission velocity, active workforce utilization, pending leadership escalations, and 24-hour system stability.</p>
+          <div class="space-y-3">
+            <div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700">Admission &amp; Onboarding Completion</span><span class="font-bold text-emerald-700">+40 / 40 pts</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-emerald-500"></div></div><div class="text-[11px] text-slate-400">100% approved · 8/8 applications</div></div>
+            <div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700">Active Workforce Coverage</span><span class="font-bold text-emerald-700">+30 / 30 pts</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-full rounded-full bg-emerald-500"></div></div><div class="text-[11px] text-slate-400">19 active members · 0 inactive dropouts</div></div>
+            <div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700">Executive Escalation SLA</span><span class="font-bold text-amber-700">+7 / 15 pts</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-[46%] rounded-full bg-amber-500"></div></div><div class="text-[11px] text-slate-400">-8 pts deduction due to 3 pending 4-day mentor reviews</div></div>
+            <div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700">24h System Error Hygiene</span><span class="font-bold text-rose-700">+5 / 15 pts</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-[33%] rounded-full bg-rose-500"></div></div><div class="text-[11px] text-slate-400">-10 pts deduction due to 52 active application alerts</div></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
+            <strong>Recommendation:</strong> Resolving the 3 escalations and 2 error clusters raises Org Readiness from <strong>82</strong> to <strong>100</strong>.
+          </div>
+        `;
+        footer.innerHTML = `<a href="/public/analytics.html" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Go to Workforce Analytics →</a>`;
+      } else if (type === 'applications') {
+        title.textContent = 'Applications & Intake Summary';
+        body.innerHTML = `
+          <p class="text-xs text-slate-600 leading-relaxed">All 8 recorded candidate applications in the current cycle have been reviewed and approved into the active cohort with zero pending bottlenecks.</p>
+          <div class="space-y-1.5">
+            <div class="h-3 rounded-full bg-emerald-500 w-full"></div>
+            <div class="flex justify-between text-[11px] font-semibold"><span class="text-emerald-700">Approved: 8 (100%)</span><span class="text-slate-400">Awaiting Review: 0 · Rejected: 0</span></div>
+          </div>
+          <div class="space-y-2 pt-2">
+            ${['[QA-DEEP] Intern Alpha', '[QA-DEEP] Intern Beta', 'QA Intern 3', 'QA Intern 4'].map(n => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                <span class="font-semibold text-slate-800">${n}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Approved</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        footer.innerHTML = `<a href="/public/guided-transitions.html" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Open Guided Transitions &amp; Intake →</a>`;
+      } else if (type === 'issues') {
+        title.textContent = 'System Issues & Error Diagnostics';
+        body.innerHTML = `
+          <p class="text-xs text-slate-600 leading-relaxed">52 active runtime alerts were recorded in the last 24 hours out of 302 cumulative log events over the past 90 days. Core user workflows remain available, but two recurring application exceptions require engineering triage.</p>
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 space-y-1">
+              <div class="flex justify-between text-xs"><span class="font-bold text-slate-900">Cluster 1: Application error</span><span class="font-bold text-rose-700">1,826 occurrences</span></div>
+              <div class="text-[11px] text-slate-500">31 in last 24h · Last seen 14 Dec 2026, 10:19 am</div>
+              <p class="text-[11px] text-slate-600 pt-1">Unhandled async payload validation warning on background sync worker.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+              <div class="flex justify-between text-xs"><span class="font-bold text-slate-900">Cluster 2: Application error</span><span class="font-bold text-amber-700">1,766 occurrences</span></div>
+              <div class="text-[11px] text-slate-500">21 in last 24h · Last seen 14 Dec 2026, 10:19 am</div>
+              <p class="text-[11px] text-slate-600 pt-1">Duplicate webhook retry timeout during scheduled digest compilation.</p>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `<button onclick="markAllIssuesResolved()" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Mark All 52 Issues Resolved</button>`;
+      }
+
+      drawer.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById('home-detail-drawer').classList.add('hidden');
+    }
+
+    function markAllIssuesResolved() {
+      window.HomeStore.systemIssues.last24h = 0;
+      window.HomeStore.systemIssues.actionItems = 0;
+      window.HomeStore.alertTrend['7D'].alerts[6] = 0;
+      window.HomeStore.attentionClusters.forEach(c => c.resolved = true);
+      document.getElementById('issuesKpiCount').textContent = '0';
+      document.getElementById('issuesPillBadge').textContent = '0 active · 24h';
+      document.getElementById('issuesPillBadge').className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+      document.getElementById('actionItemsBadge').textContent = '0 action items';
+      document.getElementById('actionItemsSubtitle').textContent = 'Last 7 days · 0 active alerts in 24h vs 0 action items';
+      renderAttentionList();
+      window.HomeVisuals.renderComboTrend('7D');
+      closeDetailDrawer();
+      showToast('All 52 system issues marked resolved');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDetailDrawer();
+    });
+
+    function renderWaffleMatrix() {
+      const el = document.getElementById('waffleMatrixGrid');
+      if (!el) return;
+      const tiles = [
+        ...Array(11).fill('bg-blue-600'),
+        ...Array(8).fill('bg-teal-500'),
+        ...Array(3).fill('bg-amber-50 border-2 border-amber-400')
+      ];
+      el.innerHTML = tiles.map(cls => `<span class="w-6 h-6 rounded-md ${cls}"></span>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderShell === 'function') {
+        renderShell('/public/index.html', 'Home');
+      }
+      renderWaffleMatrix();
+      renderAttentionList();
+      renderDomainCoverage();
+      renderRecentActivity();
+      window.HomeVisuals.renderOrgHealthRadar();
+      window.HomeVisuals.renderHourlyErrorBars();
+      window.HomeVisuals.renderDomainDonut();
+      window.HomeVisuals.renderComboTrend('7D');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Transitions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <h1 class="text-xl font-bold text-slate-900">Transitions</h1>
+
+        <!-- Row 1: 4 Minimal-3D KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-blue-600 uppercase">ACTIVE TRANSITIONS</p>
+              <p id="kpiTr" class="text-2xl font-bold text-slate-900 mt-0.5">2</p>
+              <p class="text-[11px] text-slate-500">In progress · Intern → FTE</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-blue-50 border border-blue-100 shadow-inner flex items-center justify-center text-blue-600"><i data-lucide="git-branch" class="w-5 h-5"></i></div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-amber-600 uppercase">OPEN HANDOVERS</p>
+              <p id="kpiHo" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+              <p class="text-[11px] text-slate-500">Succession &amp; exit obligations</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-amber-50 border border-amber-100 shadow-inner flex items-center justify-center text-amber-600"><i data-lucide="arrow-left-right" class="w-5 h-5"></i></div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-teal-600 uppercase">INTAKE PIPELINE</p>
+              <p id="kpiApp" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+              <p class="text-[11px] text-slate-500">Applications &amp; cohort queue</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-teal-50 border border-teal-100 shadow-inner flex items-center justify-center text-teal-600"><i data-lucide="user-plus" class="w-5 h-5"></i></div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-violet-600 uppercase">CHECKLIST TEMPLATES</p>
+              <p id="kpiTpl" class="text-2xl font-bold text-slate-900 mt-0.5">0</p>
+              <p class="text-[11px] text-slate-500">Reusable conversion playbooks</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-violet-50 border border-violet-100 shadow-inner flex items-center justify-center text-violet-600"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+          </div>
+        </section>
+
+        <!-- Row 2: Collapsible Lifecycle Conversion Pipeline (WF-05) -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">Lifecycle Conversion Pipeline (WF-05)</span>
+            <button onclick="toggleTrAnalytics()" id="trAnaBtn" class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-700">Hide Analytics</button>
+          </div>
+          <div id="trAnaStrip" class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-12 lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="wfStages"></div>
+            <div class="col-span-12 lg:col-span-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+              <canvas id="transitionsDonut" width="52" height="52"></canvas>
+              <div class="flex-1 space-y-1">
+                <div class="flex justify-between text-xs"><span class="font-semibold text-slate-800">Avg Checklist Readiness</span><strong id="avgReadiness">55%</strong></div>
+                <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div id="avgReadinessBar" class="h-full bg-blue-600" style="width:55%"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 Segmented Tab Pills -->
+        <section class="flex flex-wrap gap-2" id="trTabs"></section>
+
+        <!-- Active Tab Content -->
+        <section id="trContent"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Impact Preview & Commit Drawer -->
+  <div id="trDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="trDrawerBody" class="space-y-4 overflow-y-auto"></div>
+    <div class="flex gap-2 pt-3 border-t border-slate-200">
+      <button onclick="document.getElementById('trDrawer').classList.add('hidden')" class="flex-1 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Close</button>
+      <button onclick="commitSelectedTransition()" class="flex-1 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Approve &amp; Commit</button>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/transitions-data.js"></script>
+  <script src="/public/js/transitions-visuals.js"></script>
+  <script>
+    renderShell('/public/guided-transitions.html', 'Guided Transitions');
+    if (window.lucide) lucide.createIcons();
+
+    let trTab = 'TRANSITIONS';
+    let stageFilter = null;
+    let selectedTrId = null;
+
+    function toggleTrAnalytics() {
+      const strip = document.getElementById('trAnaStrip');
+      const hidden = strip.classList.toggle('hidden');
+      document.getElementById('trAnaBtn').textContent = hidden ? 'Show Analytics' : 'Hide Analytics';
+    }
+    function setTrTab(t) { trTab = t; renderTr(); }
+    function toggleStageFilter(s) { stageFilter = stageFilter === s ? null : s; trTab = 'TRANSITIONS'; renderTr(); }
+
+    function openTrDrawer(id) {
+      selectedTrId = id;
+      const t = window.TransitionsStore.transitions.find((x) => x.id === id);
+      if (!t) return;
+      document.getElementById('trDrawerBody').innerHTML = `
+        <div class="border-b border-slate-200 pb-3">
+          <p class="text-sm font-bold text-slate-900">${t.member}</p>
+          <p class="text-xs text-slate-500">${t.currentRole} → ${t.targetRole} · ${t.department}</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>${t.openTasks}</strong><p class="text-[10px] text-slate-500">Open Tasks</p></div>
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>${t.projects}</strong><p class="text-[10px] text-slate-500">Projects</p></div>
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>${t.reportees}</strong><p class="text-[10px] text-slate-500">Reportees</p></div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-slate-800">4-Step Handover Checklist</p>
+          ${t.checklist.map((c, idx) => `
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs cursor-pointer">
+              <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${t.id}', ${idx})" />
+              <span>${c.label}</span>
+            </label>`).join('')}
+        </div>`;
+      document.getElementById('trDrawer').classList.remove('hidden');
+    }
+
+    function toggleCheck(trId, idx) {
+      const t = window.TransitionsStore.transitions.find((x) => x.id === trId);
+      if (!t) return;
+      t.checklist[idx].done = !t.checklist[idx].done;
+      const doneCnt = t.checklist.filter((c) => c.done).length;
+      t.pct = Math.round((doneCnt / t.checklist.length) * 100);
+      renderTr();
+    }
+
+    function commitSelectedTransition() {
+      const t = window.TransitionsStore.transitions.find((x) => x.id === selectedTrId);
+      if (t) { t.stage = 6; t.pct = 100; t.checklist.forEach((c) => (c.done = true)); }
+      document.getElementById('trDrawer').classList.add('hidden');
+      renderTr();
+    }
+
+    function saveTemplate() {
+      const name = document.getElementById('tplName').value.trim();
+      const kind = document.getElementById('tplKind').value;
+      const steps = document.getElementById('tplSteps').value.trim().split('\n').filter(Boolean);
+      if (!name) return alert('Enter template name');
+      window.TransitionsStore.checklists.push({ id: `TPL-${Date.now()}`, name, kind, stepsCount: steps.length });
+      document.getElementById('tplName').value = '';
+      renderTr();
+    }
+
+    function initiateHandover() {
+      const m = document.getElementById('hoMember').value.trim() || 'QA Intern';
+      const o = document.getElementById('hoOwner').value.trim() || 'QA Mentor';
+      const k = document.getElementById('hoKind').value;
+      window.TransitionsStore.handovers.unshift({ id: `HO-${Date.now()}`, member: m, owner: o, kind: k, status: 'OPEN' });
+      renderTr();
+    }
+
+    function renderTr() {
+      const st = window.TransitionsStore;
+      document.getElementById('kpiTr').textContent = st.transitions.length;
+      document.getElementById('kpiHo').textContent = st.handovers.length;
+      document.getElementById('kpiApp').textContent = st.applications.length;
+      document.getElementById('kpiTpl').textContent = st.checklists.length;
+
+      const avg = Math.round(st.transitions.reduce((a, t) => a + t.pct, 0) / (st.transitions.length || 1));
+      document.getElementById('avgReadiness').textContent = `${avg}%`;
+      document.getElementById('avgReadinessBar').style.width = `${avg}%`;
+      window.TransitionsVisuals.renderReadinessDonut(st.transitions);
+
+      const stages = [
+        { s: 1, name: '1. Select Member' }, { s: 2, name: '2. Impact Preview' },
+        { s: 3, name: '3. Target Role' }, { s: 4, name: '4. 4-Step Handover' },
+        { s: 5, name: '5. Sign-Off' }, { s: 6, name: '6. Role Active' },
+      ];
+      document.getElementById('wfStages').innerHTML = stages.map((stObj) => {
+        const cnt = st.transitions.filter((t) => t.stage === stObj.s).length;
+        return `<button onclick="toggleStageFilter(${stObj.s})" class="p-2.5 rounded-xl border text-left transition ${stageFilter === stObj.s ? 'bg-blue-50 border-blue-500' : 'bg-slate-50 border-slate-200 hover:border-blue-300'}">
+          <p class="text-[10px] font-semibold text-slate-700 truncate">${stObj.name}</p>
+          <p class="text-sm font-bold text-slate-900 mt-0.5">${cnt}</p>
+        </button>`;
+      }).join('');
+
+      const tabs = [
+        { id: 'TRANSITIONS', label: `Transitions (${st.transitions.length})` },
+        { id: 'HANDOVERS', label: 'Handovers' },
+        { id: 'APPLICATIONS', label: `Applications (${st.applications.length})` },
+        { id: 'PROGRAMMES', label: `Programmes & cohorts (${st.programmes.length})` },
+        { id: 'CHECKLISTS', label: `Checklists (${st.checklists.length})` },
+      ];
+      document.getElementById('trTabs').innerHTML = tabs.map((t) => `
+        <button onclick="setTrTab('${t.id}')" class="px-4 py-2 rounded-full text-xs font-semibold ${trTab === t.id ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${t.label}</button>`).join('');
+
+      const content = document.getElementById('trContent');
+      if (trTab === 'TRANSITIONS') {
+        const list = st.transitions.filter((t) => !stageFilter || t.stage === stageFilter);
+        content.innerHTML = `<div class="space-y-3">${list.map((t) => `
+          <div onclick="openTrDrawer('${t.id}')" class="rounded-2xl bg-white border border-slate-200 p-4 hover:border-blue-300 transition cursor-pointer flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-sm font-bold text-slate-900">${t.member} <span class="text-xs font-normal text-slate-500">(${t.currentRole} → ${t.targetRole})</span></p>
+              <p class="text-xs text-slate-500">${t.department} · Supervisor: ${t.supervisor}</p>
+              <div class="flex gap-2 text-[10px] text-slate-600 pt-1">
+                <span class="px-2 py-0.5 rounded bg-slate-100">Open Tasks: ${t.openTasks}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100">Projects: ${t.projects}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100">Reportees: ${t.reportees}</span>
+              </div>
+            </div>
+            <div class="w-48 space-y-1">
+              <div class="flex justify-between text-[11px]"><span class="text-slate-500">Stage ${t.stage}/6</span><strong class="text-blue-600">${t.pct}%</strong></div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600" style="width:${t.pct}%"></div></div>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (trTab === 'HANDOVERS') {
+        content.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <h2 class="text-sm font-bold text-slate-900">Succession &amp; Responsibility Handover</h2>
+              <p class="text-xs text-slate-500">Enumerate open reportees, owned projects, active tasks, pending approval steps, draft reviews, and unit roles before transition or revocation.</p>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                <input id="hoMember" placeholder="Departing / Transferring Member *" class="px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+                <input id="hoOwner" placeholder="Accountable Owner *" class="px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+                <select id="hoKind" class="px-3 py-2 rounded-lg border border-slate-200 text-xs"><option>Exit / Resignation</option><option>Role Promotion</option><option>Department Transfer</option><option>Internship Closure</option></select>
+                <select class="px-3 py-2 rounded-lg border border-slate-200 text-xs"><option>Separated (Handover trackable without change)</option><option>Immediate Revocation</option></select>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <input placeholder="Handover Context / Notes" class="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+                <button onclick="alert('Obligations: 0 open tasks · 0 reportees · 0 pending approvals')" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-medium">Inspect Obligations</button>
+                <button onclick="initiateHandover()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Initiate Handover</button>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2">
+              <h3 class="text-xs font-bold text-slate-800">Handover Records (${st.handovers.length})</h3>
+              ${st.handovers.length ? st.handovers.map((h) => `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs flex justify-between"><span><strong>${h.member}</strong> → Owner: ${h.owner} (${h.kind})</span><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700">${h.status}</span></div>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">No responsibility handovers matching the current filter.</p>'}
+            </div>
+          </div>`;
+      } else if (trTab === 'APPLICATIONS') {
+        content.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-6 text-center space-y-2"><p class="text-sm font-bold">Intake Pipeline (${st.applications.length})</p><p class="text-xs text-slate-400">No intake applications recorded yet.</p></div>`;
+      } else if (trTab === 'PROGRAMMES') {
+        content.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-6 text-center space-y-2"><p class="text-sm font-bold">Programmes &amp; Cohorts (${st.programmes.length})</p><p class="text-xs text-slate-400">No programmes yet.</p></div>`;
+      } else {
+        content.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
+              <h2 class="text-sm font-bold text-slate-900">Create Reusable Transition Template</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <input id="tplName" placeholder="Template name (e.g. Engineering FTE Conversion Checklist)" class="px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+                <select id="tplKind" class="px-3 py-2 rounded-lg border border-slate-200 text-xs"><option>Intern Conversion</option><option>Employee Promotion</option><option>Exit &amp; Offboarding</option><option>Mentor Onboarding</option></select>
+              </div>
+              <textarea id="tplSteps" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">Review internship tasks & evaluation evidence
+Issue & confirm Offer Letter
+Confirm department & reporting assignment</textarea>
+              <button onclick="saveTemplate()" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold">Save Transition Template</button>
+            </div>
+            ${st.checklists.map((c) => `<div class="rounded-xl bg-white border border-slate-200 p-4 flex justify-between items-center text-xs"><span><strong>${c.name}</strong> · ${c.kind}</span><span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 font-semibold">${c.stepsCount} steps</span></div>`).join('')}
+          </div>`;
+      }
+    }
+
+    renderTr();
+  </script>
+</body>
+</html>

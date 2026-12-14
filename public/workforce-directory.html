@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Workforce Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">People</h1>
+            <p id="scopeSub" class="text-xs text-slate-500 mt-0.5">25 people in your scope</p>
+          </div>
+          <div class="flex bg-white p-0.5 rounded-full border border-slate-200 text-xs">
+            <span class="px-3.5 py-1 rounded-full bg-slate-900 text-white font-semibold">Directory</span>
+            <a href="/public/employee-monitoring.html" class="px-3.5 py-1 rounded-full text-slate-600 hover:text-slate-900">Today</a>
+          </div>
+        </section>
+
+        <!-- Compact Workforce Census & Domain Ribbon -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800">Workforce Census &amp; Domain Ribbon</span>
+            <button onclick="toggleRibbon()" id="ribbonBtn" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-medium text-slate-600">Hide Summary</button>
+          </div>
+          <div id="censusRibbon" class="grid grid-cols-12 gap-4 items-center">
+            <!-- Block 1: Role Composition Bar (5 Cols) -->
+            <div class="col-span-12 lg:col-span-5 lg:border-r border-slate-200 lg:pr-4 space-y-2">
+              <p class="text-[11px] font-semibold text-slate-600">Role Composition</p>
+              <div class="h-2.5 rounded-full overflow-hidden flex bg-slate-100">
+                <div onclick="setTab('EMPLOYEE')" class="bg-blue-600 cursor-pointer" style="width:44%" title="Employees: 11 (44%)"></div>
+                <div onclick="setTab('INTERN')" class="bg-teal-600 cursor-pointer" style="width:32%" title="Interns: 8 (32%)"></div>
+                <div onclick="setTab('MENTOR')" class="bg-violet-600 cursor-pointer" style="width:24%" title="Mentors / Leads: 6 (24%)"></div>
+              </div>
+              <div class="flex flex-wrap gap-3 text-[10px] text-slate-600">
+                <span>● Employees (11 · 44%)</span><span>● Interns (8 · 32%)</span><span>● Mentors (6 · 24%)</span>
+              </div>
+            </div>
+
+            <!-- Block 2: Domain Distribution Pills (4 Cols) -->
+            <div class="col-span-12 lg:col-span-4 lg:border-r border-slate-200 lg:pr-4 space-y-1.5">
+              <p class="text-[11px] font-semibold text-slate-600">Domain Distribution (Click to filter)</p>
+              <div class="flex flex-wrap gap-1 text-[10px]" id="domainChips"></div>
+            </div>
+
+            <!-- Block 3: Onboarding & Mentorship Health (3 Cols) -->
+            <div class="col-span-12 lg:col-span-3 space-y-1.5">
+              <div class="flex justify-between text-[11px]"><span class="text-emerald-700 font-semibold" id="activeCntLabel">17 Active</span><span class="text-amber-700 font-semibold" id="pendingCntLabel">8 Invite pending</span></div>
+              <button onclick="setTab('NO_MENTOR')" id="needMentorChip" class="w-full py-1 px-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold text-left hover:bg-amber-100">
+                3 Interns Need Mentor →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Directory Card -->
+        <section class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+          <!-- Top Tab & Action Row -->
+          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5" id="dirTabs"></div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportCsv()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">Export CSV</button>
+              <button onclick="document.getElementById('addPersonModal').classList.remove('hidden')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">+ Add person</button>
+            </div>
+          </div>
+
+          <!-- Search & View Row -->
+          <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-2">
+            <input id="dirSearch" oninput="renderDir()" placeholder="Name, email or skill" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs outline-none w-full max-w-sm" />
+            <span id="dirCountLabel" class="text-xs text-slate-500">Showing 25</span>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 w-8"><input type="checkbox" onchange="toggleSelectAll(this.checked)" /></th>
+                  <th class="py-2.5 px-3 font-medium">Person</th>
+                  <th class="py-2.5 px-3 font-medium">Role</th>
+                  <th class="py-2.5 px-3 font-medium">DEPARTMENT / DOMAIN</th>
+                  <th class="py-2.5 px-3 font-medium">MENTOR / REPORTS TO</th>
+                  <th class="py-2.5 px-3 font-medium">Status</th>
+                  <th class="py-2.5 px-3 font-medium">Joined</th>
+                  <th class="py-2.5 px-3 text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="dirBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bulk Action Bar -->
+  <div id="bulkBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-slate-900 text-white shadow-xl flex items-center gap-3 text-xs">
+    <span id="bulkCount" class="font-semibold">0 selected</span>
+    <button onclick="exportCsv()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">Export Selected</button>
+    <button onclick="selectedIds.clear(); renderDir();" class="text-slate-300 hover:text-white">Clear</button>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Add Person Modal -->
+  <div id="addPersonModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-3">
+      <h3 class="text-sm font-bold text-slate-900">Add Workforce Entry</h3>
+      <input id="apName" placeholder="Full Name *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <input id="apEmail" placeholder="Email Address *" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <select id="apCat" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"><option value="INTERN">Intern</option><option value="EMPLOYEE">Employee</option><option value="MENTOR">Mentor</option></select>
+      <input id="apDom" placeholder="Domain (e.g. AI/ML)" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('addPersonModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Cancel</button>
+        <button onclick="submitAddPerson()" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">Create &amp; Send Invite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Person Dossier Drawer -->
+  <div id="personDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="personDrawerBody" class="space-y-3"></div>
+    <button onclick="document.getElementById('personDrawer').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close</button>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/directory-data.js"></script>
+  <script>
+    renderShell('/public/workforce-directory.html', 'Workforce Directory');
+    if (window.lucide) lucide.createIcons();
+
+    let activeTab = 'ALL';
+    let domainFilter = null;
+    let assignOpenId = null;
+    const selectedIds = new Set();
+
+    function toggleRibbon() {
+      const hidden = document.getElementById('censusRibbon').classList.toggle('hidden');
+      document.getElementById('ribbonBtn').textContent = hidden ? 'Show Summary' : 'Hide Summary';
+    }
+    function setTab(t) { activeTab = t; renderDir(); }
+    function toggleDomain(d) { domainFilter = domainFilter === d ? null : d; renderDir(); }
+    function toggleSelectAll(checked) {
+      if (checked) window.DirectoryStore.people.forEach((p) => selectedIds.add(p.id));
+      else selectedIds.clear();
+      renderDir();
+    }
+    function toggleRow(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      renderDir();
+    }
+    function submitAddPerson() {
+      const name = document.getElementById('apName').value.trim();
+      const email = document.getElementById('apEmail').value.trim();
+      if (!name || !email) return;
+      const cat = document.getElementById('apCat').value;
+      window.DirectoryStore.addPerson({ name, email, role: cat === 'INTERN' ? 'Intern' : cat === 'MENTOR' ? 'Mentor' : 'Employee', category: cat, domain: document.getElementById('apDom').value.trim() });
+      document.getElementById('apName').value = '';
+      document.getElementById('apEmail').value = '';
+      document.getElementById('addPersonModal').classList.add('hidden');
+      renderDir();
+    }
+    function exportCsv() {
+      const csv = 'Name,Email,Role,Domain,Mentor,Status\n' + window.DirectoryStore.people.map((p) => `"${p.name}","${p.email}","${p.role}","${p.domain}","${p.mentor}","${p.status}"`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'workforce-directory.csv';
+      a.click();
+    }
+    function openPersonDrawer(id) {
+      const p = window.DirectoryStore.people.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('personDrawerBody').innerHTML = `
+        <div class="border-b border-slate-200 pb-3"><p class="text-sm font-bold">${p.name}</p><p class="text-xs text-slate-500">${p.email}</p></div>
+        <div class="text-xs space-y-2">
+          <p><strong>Role:</strong> ${p.role}</p>
+          <p><strong>Domain:</strong> ${p.domain}</p>
+          <p><strong>Mentor:</strong> ${p.mentor}</p>
+          <p><strong>Status:</strong> ${p.status}</p>
+          <p><strong>Active Tasks:</strong> ${p.tasks}</p>
+        </div>`;
+      document.getElementById('personDrawer').classList.remove('hidden');
+    }
+
+    function renderDir() {
+      const all = window.DirectoryStore.people;
+      const empCnt = all.filter((p) => p.category === 'EMPLOYEE').length;
+      const intCnt = all.filter((p) => p.category === 'INTERN').length;
+      const menCnt = all.filter((p) => p.isMentor || p.category === 'MENTOR').length;
+      const noMenCnt = all.filter((p) => p.category === 'INTERN' && p.mentor.includes('No mentor')).length;
+
+      document.getElementById('scopeSub').textContent = `${all.length} people in your scope`;
+      document.getElementById('needMentorChip').textContent = `${noMenCnt} Interns Need Mentor →`;
+      document.getElementById('activeCntLabel').textContent = `${all.filter((p) => p.status === 'Active').length} Active`;
+      document.getElementById('pendingCntLabel').textContent = `${all.filter((p) => p.status !== 'Active').length} Invite pending`;
+
+      const domains = ['Web Development (Full Stack)', 'AI/ML', 'Data Science', 'Cybersecurity'];
+      document.getElementById('domainChips').innerHTML = domains.map((d) => `
+        <button onclick="toggleDomain('${d}')" class="px-2 py-0.5 rounded-full border ${domainFilter === d ? 'bg-blue-50 border-blue-400 text-blue-700 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-600'}">${d}</button>`).join('');
+
+      const tabs = [
+        { id: 'ALL', label: `Everyone ${all.length}` },
+        { id: 'EMPLOYEE', label: `Employees ${empCnt}` },
+        { id: 'INTERN', label: `Interns ${intCnt}` },
+        { id: 'MENTOR', label: `Mentors ${menCnt}` },
+        { id: 'NO_MENTOR', label: `Interns without a mentor ${noMenCnt}`, alert: true },
+      ];
+      document.getElementById('dirTabs').innerHTML = tabs.map((t) => `
+        <button onclick="setTab('${t.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium ${activeTab === t.id ? 'bg-slate-900 text-white' : t.alert ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600'}">${t.label}</button>`).join('');
+
+      const q = document.getElementById('dirSearch').value.toLowerCase();
+      const filtered = all.filter((p) => {
+        if (activeTab === 'EMPLOYEE' && p.category !== 'EMPLOYEE') return false;
+        if (activeTab === 'INTERN' && p.category !== 'INTERN') return false;
+        if (activeTab === 'MENTOR' && !p.isMentor && p.category !== 'MENTOR') return false;
+        if (activeTab === 'NO_MENTOR' && !(p.category === 'INTERN' && p.mentor.includes('No mentor'))) return false;
+        if (domainFilter && p.domain !== domainFilter) return false;
+        if (q && !(`${p.name} ${p.email} ${p.role} ${p.domain}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('dirCountLabel').textContent = `Showing ${filtered.length}`;
+      document.getElementById('dirBody').innerHTML = filtered.map((p) => `
+        <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+          <td class="py-3 px-3"><input type="checkbox" ${selectedIds.has(p.id) ? 'checked' : ''} onchange="toggleRow('${p.id}')" /></td>
+          <td onclick="openPersonDrawer('${p.id}')" class="py-3 px-3 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-semibold shrink-0">${p.name.charAt(0).toUpperCase()}</div>
+              <div><p class="font-semibold text-slate-900">${p.name}</p><p class="text-[11px] text-slate-500">${p.email}</p></div>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-slate-700">${p.role}</td>
+          <td class="py-3 px-3">${p.domain !== '—' ? `<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-medium">${p.domain}</span>` : '<span class="text-slate-400">—</span>'}</td>
+          <td class="py-3 px-3 relative">
+            ${p.mentor.includes('No mentor') ? `
+              <button onclick="assignOpenId = assignOpenId==='${p.id}' ? null : '${p.id}'; renderDir();" class="text-amber-700 font-semibold hover:underline">No mentor · assign</button>
+              ${assignOpenId === p.id ? `<div class="mt-1 p-1.5 rounded-lg bg-white border border-slate-200 shadow-lg flex flex-col gap-1 z-20">${window.DirectoryStore.mentorsList.map((m) => `<button onclick="window.DirectoryStore.assignMentor('${p.id}', '${m}'); assignOpenId=null; renderDir();" class="text-left px-2 py-1 rounded hover:bg-slate-100 text-[11px]">${m}</button>`).join('')}</div>` : ''}
+            ` : `<span class="text-slate-600">${p.mentor}</span>`}
+          </td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${p.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">● ${p.status}</span></td>
+          <td class="py-3 px-3 text-slate-500">${p.joined}</td>
+          <td class="py-3 px-3 text-right"><button onclick="openPersonDrawer('${p.id}')" class="px-2 py-1 rounded hover:bg-slate-100 text-slate-500">•••</button></td>
+        </tr>`).join('');
+
+      const bulkBar = document.getElementById('bulkBar');
+      if (selectedIds.size > 0) {
+        bulkBar.classList.remove('hidden');
+        document.getElementById('bulkCount').textContent = `${selectedIds.size} selected`;
+      } else {
+        bulkBar.classList.add('hidden');
+      }
+    }
+
+    renderDir();
+  </script>
+</body>
+</html>

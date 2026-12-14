@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Tasks &amp; Delegation — Thiran by Tarcin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .kpi-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .kpi-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08); border-color: #93C5FD; }
+    .kpi-lift .hover-hint { opacity: 0; transition: opacity 0.15s ease; }
+    .kpi-lift:hover .hover-hint { opacity: 1; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar (240px) -->
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0 transition-all duration-200"></aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar (64px) -->
+      <header class="h-16 bg-white border-b border-slate-200/80 sticky top-0 z-30 px-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button onclick="toggleSidebar()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Toggle Sidebar">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs text-slate-500 w-full max-w-md">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <input type="text" placeholder="Search people, projects, tasks, or type a command..." class="bg-transparent border-none outline-none text-xs text-slate-700 placeholder:text-slate-400 w-full" />
+            <kbd class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold rounded bg-white border border-slate-200 text-slate-500 shrink-0">⌘ K</kbd>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button class="relative p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-4 min-w-[16px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">2</span>
+          </button>
+          <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Messages">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+          </button>
+          <div class="hidden sm:flex items-center gap-2.5 pl-3 ml-1 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">T</div>
+          </div>
+          <button class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition" title="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <!-- 1. Page Header Card -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-medium text-slate-400">Overview / <span class="text-slate-600 font-semibold">Executive Tasks</span></div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl font-bold tracking-tight text-slate-900">Executive Tasks &amp; Delegation</h1>
+              <span id="trackedCountPill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">68 tracked</span>
+            </div>
+            <p class="text-xs text-slate-500 max-w-3xl">
+              Monitor active deliverables, clear overdue bottlenecks, review submissions, and delegate direct assignments across 25 active personnel.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition">
+              Curated Roster (0 test accounts excluded)
+            </button>
+            <button onclick="openDelegateModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              Delegate Task
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Top Visual Command Strip — 3 Instant-Clarity Visual Cards (4 + 4 + 4 Cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Card 1 (4 Cols): Pipeline Stage Flow -->
+          <div class="lg:col-span-4 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Pipeline Stage Flow</h2>
+                <p id="pipelineSubtitle" class="text-[11px] text-slate-500">68 Active Deliverables</p>
+              </div>
+              <button onclick="openAnalyticsDrawer('pipeline')" class="hover-hint text-[11px] font-semibold text-blue-600">Click for details ↗</button>
+            </div>
+            <!-- Multi-segment horizontal pipeline bar -->
+            <div class="space-y-2">
+              <div id="pipelineBar" class="h-8 rounded-xl overflow-hidden flex gap-0.5 bg-slate-100 p-0.5 cursor-pointer"></div>
+              <div class="flex flex-wrap items-center justify-between text-[11px] font-semibold">
+                <button onclick="filterByStageAndInspect('todo')" class="text-indigo-700 hover:underline">To Do: <span id="lblTodo">62</span> (<span id="pctTodo">91%</span>)</button>
+                <button onclick="filterByStageAndInspect('in_progress')" class="text-blue-700 hover:underline flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>In Progress: <span id="lblInProg">6</span> (<span id="pctInProg">9%</span>)</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-bold">
+              <button onclick="filterByStageAndInspect('review')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">Awaiting Review: <span id="lblReview">0</span></button>
+              <button onclick="filterByStageAndInspect('blocked')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">Overdue: 0</button>
+              <button onclick="filterByStageAndInspect('approved')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Completed: <span id="lblApproved">0</span></button>
+            </div>
+          </div>
+
+          <!-- Card 2 (4 Cols): Cadre Workload Split -->
+          <div class="lg:col-span-4 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Cadre Workload Split</h2>
+                <p id="cadreSubtitle" class="text-[11px] text-slate-500">Staff 39 · Interns 29</p>
+              </div>
+              <button onclick="openAnalyticsDrawer('workload')" class="hover-hint text-[11px] font-semibold text-blue-600">Click for details ↗</button>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="relative w-24 h-24 shrink-0 cursor-pointer">
+                <canvas id="cadreWorkloadDonut"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span id="donutTotal" class="text-base font-extrabold text-slate-900 leading-none">68</span>
+                  <span class="text-[9px] font-semibold text-slate-400">Tasks</span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-2.5 text-xs">
+                <button onclick="filterByCadreAndInspect('staff')" class="w-full text-left space-y-1 group">
+                  <div class="flex justify-between font-semibold"><span class="text-blue-700 group-hover:underline">Staff</span><span id="staffBarLbl" class="text-slate-800">39 (57%)</span></div>
+                  <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="staffBarFill" class="h-full bg-blue-600 rounded-full" style="width: 57%"></div></div>
+                </button>
+                <button onclick="filterByCadreAndInspect('intern')" class="w-full text-left space-y-1 group">
+                  <div class="flex justify-between font-semibold"><span class="text-teal-700 group-hover:underline">Interns</span><span id="internBarLbl" class="text-slate-800">29 (43%)</span></div>
+                  <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div id="internBarFill" class="h-full bg-teal-600 rounded-full" style="width: 43%"></div></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 (4 Cols): Priority & Upcoming Deadline Radar -->
+          <div class="lg:col-span-4 kpi-lift bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between space-y-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Priority &amp; Upcoming Deadline Radar</h2>
+                <p class="text-[11px] text-slate-500">Next 14 Days</p>
+              </div>
+              <button onclick="openAnalyticsDrawer('deadlines')" class="hover-hint text-[11px] font-semibold text-blue-600">Click for details ↗</button>
+            </div>
+            <div class="h-20">
+              <canvas id="deadlineRadarChart"></canvas>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+              <button onclick="filterByPriorityAndInspect('HIGH')" class="px-2 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">● High: <span id="priHigh">18</span></button>
+              <button onclick="filterByPriorityAndInspect('MEDIUM')" class="px-2 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">● Medium: <span id="priMed">34</span></button>
+              <button onclick="filterByPriorityAndInspect('NORMAL')" class="px-2 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100">● Normal: <span id="priNorm">16</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Filter & View Control Bar -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+                <button onclick="setCadreFilter('all')" data-cadre="all" class="cadre-btn px-3 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs">All (<span id="cntAll">68</span>)</button>
+                <button onclick="setCadreFilter('staff')" data-cadre="staff" class="cadre-btn px-3 py-1 rounded-lg text-slate-600 font-medium">Staff (<span id="cntStaff">39</span>)</button>
+                <button onclick="setCadreFilter('intern')" data-cadre="intern" class="cadre-btn px-3 py-1 rounded-lg text-slate-600 font-medium">Interns (<span id="cntIntern">29</span>)</button>
+              </div>
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+                <button onclick="setQueueMode('active')" id="btnQueueActive" class="px-3 py-1 rounded-lg bg-[#0F172A] text-white font-semibold">Active Queue</button>
+                <button onclick="setQueueMode('approved')" id="btnQueueApproved" class="px-3 py-1 rounded-lg text-slate-600 font-medium">Approved History</button>
+              </div>
+            </div>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+              <button onclick="setViewMode('board')" id="btnViewBoard" class="px-3 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs">Board</button>
+              <button onclick="setViewMode('table')" id="btnViewTable" class="px-3 py-1 rounded-lg text-slate-600 font-medium">Table</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[240px]">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+              <input id="taskSearchInput" oninput="renderTasks()" type="text" placeholder="Search deliverables by title, assignee, assigner, or project..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+            </div>
+            <select id="assigneeFilter" onchange="renderTasks()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="all">All Assignees (25 active)</option>
+            </select>
+            <select id="statusFilter" onchange="renderTasks()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="all">All Statuses</option>
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="blocked">Blocked / Revisions</option>
+              <option value="review">Awaiting Review</option>
+            </select>
+            <button onclick="resetFilters()" class="text-xs font-semibold text-blue-600 hover:underline">Reset</button>
+            <span id="showingCounter" class="text-xs font-semibold text-slate-500 ml-auto">Showing 68</span>
+          </div>
+        </section>
+
+        <!-- 4. Kanban Board / Table View -->
+        <section id="boardView" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start"></section>
+        <section id="tableView" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-x-auto"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Task Detail & Control Drawer -->
+  <div id="task-detail-drawer" onclick="if(event.target===this) closeTaskDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto">
+      <div id="taskDrawerContent" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Analytics Breakdown Drawer -->
+  <div id="analytics-drawer" onclick="if(event.target===this) closeAnalyticsDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <h3 id="anaDrawerTitle" class="text-base font-bold text-slate-900">Breakdown</h3>
+          <button onclick="closeAnalyticsDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="anaDrawerBody" class="space-y-3 text-xs"></div>
+      </div>
+      <button onclick="closeAnalyticsDrawer()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold mt-4">Close</button>
+    </div>
+  </div>
+
+  <!-- Delegate Task Modal -->
+  <div id="delegateModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Delegate New Task</h3>
+        <button onclick="closeDelegateModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="handleDelegateSubmit(event)" class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Task Title *</label>
+          <input id="delTitle" type="text" required placeholder="e.g., Audit Q4 Mentor Checklists" class="w-full px-3 py-2 rounded-xl border border-slate-200" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Assignee</label>
+            <select id="delAssignee" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Priority</label>
+            <select id="delPriority" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+              <option value="HIGH">HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="NORMAL">NORMAL</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Due Window</label>
+          <select id="delDue" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            <option value="18 Dec">18 Dec</option>
+            <option value="22 Dec">22 Dec</option>
+            <option value="28 Dec">28 Dec</option>
+            <option value="Jan+">Jan+</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeDelegateModal()" class="px-4 py-2 rounded-xl border border-slate-200 font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white font-semibold">Delegate Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Synced Pill -->
+  <div class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-lg text-xs font-medium text-slate-600">
+    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    All changes synced
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/tasks-data.js"></script>
+  <script src="/public/js/tasks-visuals.js"></script>
+  <script>
+    const uiState = {
+      cadre: 'all',
+      queue: 'active',
+      view: 'board',
+      priority: 'all',
+      due: 'all',
+      activeTaskId: null
+    };
+
+    function toggleSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      if (sb) sb.classList.toggle('md:hidden');
+    }
+
+    function getFilteredTasks() {
+      const q = (document.getElementById('taskSearchInput').value || '').toLowerCase();
+      const assignee = document.getElementById('assigneeFilter').value;
+      const statusSel = document.getElementById('statusFilter').value;
+
+      return window.TasksStore.tasks.filter(t => {
+        if (uiState.queue === 'active' && t.status === 'approved') return false;
+        if (uiState.queue === 'approved' && t.status !== 'approved') return false;
+        if (uiState.cadre !== 'all' && t.cadre !== uiState.cadre) return false;
+        if (uiState.priority !== 'all' && t.priority !== uiState.priority) return false;
+        if (uiState.due !== 'all' && t.dueDate !== uiState.due) return false;
+        if (assignee !== 'all' && t.assigneeName !== assignee) return false;
+        if (statusSel !== 'all' && t.status !== statusSel) return false;
+        if (q && !t.title.toLowerCase().includes(q) && !t.assigneeName.toLowerCase().includes(q) && !t.project.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderTopVisuals() {
+      const all = window.TasksStore.tasks;
+      const todo = all.filter(t => t.status === 'todo').length;
+      const inProg = all.filter(t => t.status === 'in_progress').length;
+      const review = all.filter(t => t.status === 'review').length;
+      const approved = all.filter(t => t.status === 'approved').length;
+      const total = all.length || 1;
+
+      document.getElementById('trackedCountPill').textContent = `${all.length} tracked`;
+      document.getElementById('pipelineSubtitle').textContent = `${all.length} Active Deliverables`;
+      document.getElementById('lblTodo').textContent = todo;
+      document.getElementById('pctTodo').textContent = Math.round((todo / total) * 100) + '%';
+      document.getElementById('lblInProg').textContent = inProg;
+      document.getElementById('pctInProg').textContent = Math.round((inProg / total) * 100) + '%';
+      document.getElementById('lblReview').textContent = review;
+      document.getElementById('lblApproved').textContent = approved;
+
+      document.getElementById('pipelineBar').innerHTML = `
+        <div onclick="filterByStageAndInspect('todo')" class="bg-indigo-600 rounded-l-lg h-full transition-all" style="width: ${(todo / total) * 100}%" title="To Do: ${todo}"></div>
+        <div onclick="filterByStageAndInspect('in_progress')" class="bg-blue-600 rounded-r-lg h-full transition-all" style="width: ${(inProg / total) * 100}%" title="In Progress: ${inProg}"></div>
+      `;
+
+      const staff = all.filter(t => t.cadre === 'staff').length;
+      const intern = all.filter(t => t.cadre === 'intern').length;
+      document.getElementById('cadreSubtitle').textContent = `Staff ${staff} · Interns ${intern}`;
+      document.getElementById('donutTotal').textContent = all.length;
+      document.getElementById('staffBarLbl').textContent = `${staff} (${Math.round((staff / total) * 100)}%)`;
+      document.getElementById('internBarLbl').textContent = `${intern} (${Math.round((intern / total) * 100)}%)`;
+      document.getElementById('staffBarFill').style.width = `${(staff / total) * 100}%`;
+      document.getElementById('internBarFill').style.width = `${(intern / total) * 100}%`;
+
+      document.getElementById('cntAll').textContent = all.length;
+      document.getElementById('cntStaff').textContent = staff;
+      document.getElementById('cntIntern').textContent = intern;
+
+      document.getElementById('priHigh').textContent = all.filter(t => t.priority === 'HIGH').length;
+      document.getElementById('priMed').textContent = all.filter(t => t.priority === 'MEDIUM').length;
+      document.getElementById('priNorm').textContent = all.filter(t => t.priority === 'NORMAL').length;
+
+      window.TasksVisuals.renderCadreDonut(all, cadre => filterByCadreAndInspect(cadre));
+      window.TasksVisuals.renderDeadlineBars(all, due => {
+        uiState.due = uiState.due === due ? 'all' : due;
+        renderTasks();
+        openAnalyticsDrawer('deadlines');
+      });
+    }
+
+    function renderTasks() {
+      const list = getFilteredTasks();
+      document.getElementById('showingCounter').textContent = `Showing ${list.length}`;
+
+      if (uiState.view === 'board') {
+        document.getElementById('boardView').classList.remove('hidden');
+        document.getElementById('tableView').classList.add('hidden');
+        const cols = [
+          { key: 'todo', title: 'TO DO', badge: 'bg-slate-200 text-slate-700' },
+          { key: 'in_progress', title: 'IN PROGRESS', badge: 'bg-blue-100 text-blue-700' },
+          { key: 'blocked', title: 'BLOCKED / REVISIONS', badge: 'bg-rose-100 text-rose-700' },
+          { key: 'review', title: 'AWAITING REVIEW', badge: 'bg-amber-100 text-amber-700' }
+        ];
+        document.getElementById('boardView').innerHTML = cols.map(c => {
+          const items = list.filter(t => t.status === c.key);
+          return `
+            <div class="bg-slate-100/70 rounded-2xl border border-slate-200/80 p-3 space-y-3">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-extrabold tracking-wider text-slate-600">${c.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${c.badge}">${items.length}</span>
+              </div>
+              <div class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+                ${items.length === 0 ? `<div class="text-[11px] text-slate-400 text-center py-8 border border-dashed border-slate-200 rounded-xl bg-white/50">No tasks</div>` : items.slice(0, 15).map(t => {
+                  const borderCol = t.priority === 'HIGH' ? 'border-l-rose-500' : t.priority === 'MEDIUM' ? 'border-l-amber-500' : 'border-l-blue-500';
+                  const priBadge = t.priority === 'HIGH' ? 'bg-rose-50 text-rose-700' : t.priority === 'MEDIUM' ? 'bg-amber-50 text-amber-700' : 'bg-sky-50 text-sky-700';
+                  return `
+                    <div onclick="openTaskDrawer('${t.id}')" class="bg-white rounded-xl border border-slate-200/90 border-l-[3px] ${borderCol} p-3 shadow-xs hover:shadow-md hover:border-blue-300 cursor-pointer transition space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 rounded text-[9px] font-extrabold ${priBadge}">${t.priority}</span>
+                        <div class="flex items-center gap-1.5">
+                          <div class="w-12 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600" style="width: ${t.progress}%"></div></div>
+                          <span class="text-[10px] font-bold text-slate-400">${t.progress}%</span>
+                        </div>
+                      </div>
+                      <div class="text-xs font-bold text-slate-900 leading-snug">${t.title}</div>
+                      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-[10px] font-medium text-slate-600">
+                        <i data-lucide="folder" class="w-3 h-3"></i>${t.project}
+                      </div>
+                      <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[9px] font-bold flex items-center justify-center">${t.initials}</span>
+                          <span class="font-semibold text-slate-700 truncate max-w-[110px]">${t.assigneeName}</span>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400">${t.dueDate}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        document.getElementById('boardView').classList.add('hidden');
+        document.getElementById('tableView').classList.remove('hidden');
+        document.getElementById('tableView').innerHTML = `
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500">
+              <tr>
+                <th class="py-3 px-4">TASK &amp; PROJECT</th>
+                <th class="py-3 px-3">PRIORITY</th>
+                <th class="py-3 px-3">ASSIGNEE</th>
+                <th class="py-3 px-3">CADRE</th>
+                <th class="py-3 px-3">STATUS</th>
+                <th class="py-3 px-3">PROGRESS</th>
+                <th class="py-3 px-4 text-right">DUE DATE</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              ${list.slice(0, 30).map(t => `
+                <tr onclick="openTaskDrawer('${t.id}')" class="hover:bg-blue-50/30 cursor-pointer transition">
+                  <td class="py-3 px-4"><div class="font-bold text-slate-900">${t.title}</div><div class="text-[11px] text-slate-400">${t.project}</div></td>
+                  <td class="py-3 px-3 font-bold">${t.priority}</td>
+                  <td class="py-3 px-3 font-semibold text-slate-700">${t.assigneeName}</td>
+                  <td class="py-3 px-3 uppercase text-[10px] font-bold text-slate-500">${t.cadre}</td>
+                  <td class="py-3 px-3 uppercase text-[10px] font-bold text-blue-700">${t.status.replace('_', ' ')}</td>
+                  <td class="py-3 px-3"><div class="w-20 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600" style="width: ${t.progress}%"></div></div></td>
+                  <td class="py-3 px-4 text-right font-semibold text-slate-600">${t.dueDate}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openTaskDrawer(id) {
+      uiState.activeTaskId = id;
+      const t = window.TasksStore.tasks.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('taskDrawerContent').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold text-slate-700">#${t.id}</span>
+              <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-bold">${t.priority}</span>
+            </div>
+            <button onclick="closeTaskDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">${t.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${t.description}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Status</label>
+              <select onchange="changeTaskStatus('${t.id}', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+                <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>To Do</option>
+                <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+                <option value="blocked" ${t.status === 'blocked' ? 'selected' : ''}>Blocked / Revisions</option>
+                <option value="review" ${t.status === 'review' ? 'selected' : ''}>Awaiting Review</option>
+                <option value="approved" ${t.status === 'approved' ? 'selected' : ''}>Completed &amp; Approved</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Reassign Member</label>
+              <select onchange="reassignTask('${t.id}', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+                ${window.TasksStore.assignees.map(a => `<option value="${a.name}" ${a.name === t.assigneeName ? 'selected' : ''}>${a.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold"><span>Sub-Task Checklist</span><span>${t.progress}%</span></div>
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-blue-600 transition-all" style="width: ${t.progress}%"></div></div>
+            <div class="space-y-1.5 pt-1">
+              ${t.checklist.map(c => `
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/70 text-xs cursor-pointer">
+                  <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${t.id}', '${c.id}')" class="rounded text-blue-600" />
+                  <span class="${c.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${c.text}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="changeTaskStatus('${t.id}', 'approved'); closeTaskDrawer();" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Approve &amp; Sign Off</button>
+            <button onclick="changeTaskStatus('${t.id}', 'blocked'); closeTaskDrawer();" class="flex-1 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100">Flag Revision</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('task-detail-drawer').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTaskDrawer() { document.getElementById('task-detail-drawer').classList.add('hidden'); }
+    function changeTaskStatus(id, st) { window.TasksStore.updateStatus(id, st); renderTopVisuals(); renderTasks(); }
+    function toggleCheck(id, cid) { window.TasksStore.toggleChecklist(id, cid); openTaskDrawer(id); renderTasks(); }
+    function reassignTask(id, name) { window.TasksStore.reassign(id, name); renderTopVisuals(); renderTasks(); }
+
+    function openAnalyticsDrawer(type) {
+      const title = document.getElementById('anaDrawerTitle');
+      const body = document.getElementById('anaDrawerBody');
+      const all = window.TasksStore.tasks;
+      if (type === 'pipeline') {
+        title.textContent = 'Pipeline Stage Breakdown';
+        body.innerHTML = `<p class="text-slate-600">62 deliverables are queued in To Do (91%) and 6 are actively In Progress (9%). Click any stage pill to filter the board.</p>`;
+      } else if (type === 'workload') {
+        title.textContent = 'Assignee Workload Ranking';
+        body.innerHTML = window.TasksStore.assignees.map(a => {
+          const cnt = all.filter(t => t.assigneeName === a.name).length;
+          return `<div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="font-bold">${a.name} (${a.role})</span><span class="font-bold text-blue-700">${cnt} tasks</span></div>`;
+        }).join('');
+      } else {
+        title.textContent = 'Deadline & Priority Triage';
+        body.innerHTML = window.TasksStore.dueBuckets.map(b => `
+          <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="font-bold">Due ${b.label}</span><span class="font-bold text-indigo-700">${all.filter(t => t.dueDate === b.label).length} deliverables</span></div>
+        `).join('');
+      }
+      document.getElementById('analytics-drawer').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeAnalyticsDrawer() { document.getElementById('analytics-drawer').classList.add('hidden'); }
+
+    function filterByStageAndInspect(st) { document.getElementById('statusFilter').value = st; renderTasks(); openAnalyticsDrawer('pipeline'); }
+    function filterByCadreAndInspect(c) { setCadreFilter(c); openAnalyticsDrawer('workload'); }
+    function filterByPriorityAndInspect(p) { uiState.priority = uiState.priority === p ? 'all' : p; renderTasks(); openAnalyticsDrawer('deadlines'); }
+
+    function setCadreFilter(c) {
+      uiState.cadre = c;
+      document.querySelectorAll('.cadre-btn').forEach(b => {
+        b.className = b.dataset.cadre === c
+          ? 'cadre-btn px-3 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs'
+          : 'cadre-btn px-3 py-1 rounded-lg text-slate-600 font-medium';
+      });
+      renderTasks();
+    }
+
+    function setQueueMode(q) {
+      uiState.queue = q;
+      document.getElementById('btnQueueActive').className = q === 'active' ? 'px-3 py-1 rounded-lg bg-[#0F172A] text-white font-semibold' : 'px-3 py-1 rounded-lg text-slate-600 font-medium';
+      document.getElementById('btnQueueApproved').className = q === 'approved' ? 'px-3 py-1 rounded-lg bg-[#0F172A] text-white font-semibold' : 'px-3 py-1 rounded-lg text-slate-600 font-medium';
+      renderTasks();
+    }
+
+    function setViewMode(v) {
+      uiState.view = v;
+      document.getElementById('btnViewBoard').className = v === 'board' ? 'px-3 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs' : 'px-3 py-1 rounded-lg text-slate-600 font-medium';
+      document.getElementById('btnViewTable').className = v === 'table' ? 'px-3 py-1 rounded-lg bg-white text-slate-900 font-bold shadow-xs' : 'px-3 py-1 rounded-lg text-slate-600 font-medium';
+      renderTasks();
+    }
+
+    function resetFilters() {
+      uiState.cadre = 'all'; uiState.priority = 'all'; uiState.due = 'all'; uiState.queue = 'active';
+      document.getElementById('taskSearchInput').value = '';
+      document.getElementById('assigneeFilter').value = 'all';
+      document.getElementById('statusFilter').value = 'all';
+      setCadreFilter('all');
+    }
+
+    function openDelegateModal() { document.getElementById('delegateModal').classList.remove('hidden'); }
+    function closeDelegateModal() { document.getElementById('delegateModal').classList.add('hidden'); }
+    function handleDelegateSubmit(e) {
+      e.preventDefault();
+      window.TasksStore.addTask({
+        title: document.getElementById('delTitle').value.trim(),
+        assigneeName: document.getElementById('delAssignee').value,
+        priority: document.getElementById('delPriority').value,
+        dueDate: document.getElementById('delDue').value
+      });
+      closeDelegateModal();
+      renderTopVisuals();
+      renderTasks();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTaskDrawer(); closeAnalyticsDrawer(); closeDelegateModal(); } });
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderShell === 'function') renderShell('/public/executive-tasks.html', 'Executive Tasks');
+      const sel = document.getElementById('assigneeFilter');
+      const delSel = document.getElementById('delAssignee');
+      window.TasksStore.assignees.forEach(a => {
+        sel.innerHTML += `<option value="${a.name}">${a.name} (${a.role})</option>`;
+        delSel.innerHTML += `<option value="${a.name}">${a.name} (${a.role})</option>`;
+      });
+      renderTopVisuals();
+      renderTasks();
+    });
+  </script>
+</body>
+</html>

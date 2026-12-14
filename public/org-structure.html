@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Org Structure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <!-- Page Header -->
+        <section>
+          <h1 class="text-xl font-bold text-slate-900">Org Structure</h1>
+          <p id="orgSubtitle" class="text-xs text-slate-500 mt-0.5">18 members · 10 employees · 8 interns</p>
+        </section>
+
+        <!-- Top Control Panel Card -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <!-- Row 1 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex bg-slate-100 p-0.5 rounded-lg">
+                <button onclick="setScope('BRANCH')" id="sBranch" class="px-3 py-1 rounded-md text-xs font-medium text-slate-600">My Branch &amp; Team</button>
+                <button onclick="setScope('ENTIRE')" id="sEntire" class="px-3 py-1 rounded-md text-xs font-medium bg-slate-900 text-white">Entire Organization 18</button>
+              </div>
+              <div class="flex bg-slate-100 p-0.5 rounded-lg">
+                <button onclick="setRoleFilter('ALL')" id="rAll" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-2xs">All</button>
+                <button onclick="setRoleFilter('STAFF')" id="rStaff" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600">Staff</button>
+                <button onclick="setRoleFilter('INTERN')" id="rIntern" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600">Interns</button>
+              </div>
+              <div class="flex bg-slate-100 p-0.5 rounded-lg">
+                <button onclick="setViewTab('CANVAS')" id="vCanvas" class="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700">Canvas Tree</button>
+                <button onclick="setViewTab('LIST')" id="vList" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600">Structured List</button>
+                <button onclick="setViewTab('DIVISIONS')" id="vDiv" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600">Divisions (0)</button>
+              </div>
+            </div>
+            <button onclick="toggleActivity()" class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-200 flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-600"></i> Team Activity
+            </button>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="structureSummary" class="text-slate-600 font-medium">Active Structure · 12 assigned · 6 unassigned (18 active) · 0 departments</span>
+            <div class="flex bg-white p-0.5 rounded-lg border border-slate-200">
+              <button class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-medium">Active People</button>
+              <button class="px-2.5 py-0.5 rounded-md text-slate-600 text-[11px]">All Accounts (25)</button>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input id="orgSearch" oninput="renderOrg()" placeholder="Search by name, designation, department..." class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs outline-none w-full max-w-sm" />
+            <button onclick="openUnassigned()" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span>Unassigned Tray</span>
+              <span id="unassignedBadge" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">6</span>
+            </button>
+          </div>
+
+          <!-- Row 4: Tier Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-slate-400">LEVELS</span>
+              <button onclick="toggleTier('Command')" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-medium flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-slate-900"></span> Command: 3</button>
+              <button onclick="toggleTier('Division Leads')" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-blue-600"></span> Division Leads: 6</button>
+              <button onclick="toggleTier('Supervisors')" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 font-medium flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-teal-600"></span> Supervisors: 2</button>
+              <button onclick="toggleTier('Contributors')" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-slate-400"></span> Contributors: 2</button>
+            </div>
+            <span class="text-slate-400 font-medium">Depth 3</span>
+          </div>
+        </section>
+
+        <!-- Collapsible Org Structure Analytics Strip -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">Org Structure Analytics</span>
+            <button onclick="toggleAnalytics()" id="orgAnalyticsBtn" class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-700">Hide Analytics</button>
+          </div>
+          <div id="orgAnalyticsStrip" class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-12 sm:col-span-6 lg:col-span-3 flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div id="coverageRing" class="h-12 w-12 rounded-full p-1 flex items-center justify-center shrink-0" style="background: conic-gradient(#2563eb 67%, #e2e8f0 0%)">
+                <div class="h-full w-full rounded-full bg-white flex items-center justify-center text-[10px] font-bold text-slate-800">67%</div>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-slate-900" id="coverageText">12 / 18 Assigned</p>
+                <button onclick="openUnassigned()" id="unassignedAlertBtn" class="text-[11px] text-amber-700 font-semibold hover:underline">6 Unassigned →</button>
+              </div>
+            </div>
+
+            <div class="col-span-12 sm:col-span-6 lg:col-span-4 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <p class="text-[11px] font-semibold text-slate-700">Hierarchy Tier Breakdown</p>
+              <div class="h-2.5 rounded-full overflow-hidden flex bg-slate-200">
+                <div class="bg-slate-900" style="width:23%" title="Command: 3"></div>
+                <div class="bg-blue-600" style="width:46%" title="Division Leads: 6"></div>
+                <div class="bg-teal-600" style="width:15%" title="Supervisors: 2"></div>
+                <div class="bg-slate-400" style="width:16%" title="Contributors: 2"></div>
+              </div>
+              <p class="text-[10px] text-slate-500">Command (3) · Leads (6) · Supervisors (2) · Contributors (2)</p>
+            </div>
+
+            <div class="col-span-12 sm:col-span-6 lg:col-span-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <p class="text-[11px] font-semibold text-slate-700">Manager Span Balance</p>
+              <div class="text-[10px] text-slate-600 flex justify-between"><span>QA Mentor</span><strong>4 team</strong></div>
+              <div class="text-[10px] text-slate-600 flex justify-between"><span>vinay</span><strong>4 team</strong></div>
+              <div class="text-[10px] text-slate-600 flex justify-between"><span>QA Mentor 2</span><strong>2 team</strong></div>
+            </div>
+
+            <div class="col-span-12 sm:col-span-6 lg:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+              <canvas id="orgRatioDonut" width="44" height="44"></canvas>
+              <div class="text-[10px]">
+                <p class="font-semibold text-slate-800">Employees: 10</p>
+                <p class="font-semibold text-blue-600">Interns: 8</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main View Area: Canvas Tree / Structured List / Divisions -->
+        <section id="canvasView" class="rounded-2xl bg-white border border-slate-200 p-5 relative overflow-hidden" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 18px 18px;">
+          <div class="flex items-center justify-end gap-1.5 mb-3">
+            <button onclick="zoomCanvas(0.1)" class="px-2 py-1 rounded bg-white border border-slate-200 text-xs font-bold">+</button>
+            <button onclick="zoomCanvas(-0.1)" class="px-2 py-1 rounded bg-white border border-slate-200 text-xs font-bold">-</button>
+            <button onclick="zoomLevel=1; applyZoom()" class="px-2.5 py-1 rounded bg-white border border-slate-200 text-xs">Fit</button>
+          </div>
+          <div id="treeContainer" class="transition-transform origin-top-left space-y-6"></div>
+          <div class="hidden md:block absolute bottom-4 right-4 rounded-xl bg-white/95 border border-slate-200 p-2.5 shadow-sm text-[10px] text-slate-500">
+            <p class="font-bold text-slate-700 mb-1" id="minimapLabel">MINIMAP (9)</p>
+            <div class="w-24 h-12 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-[9px] text-slate-400">Live Tree</div>
+          </div>
+        </section>
+
+        <section id="listView" class="hidden rounded-2xl bg-white border border-slate-200 overflow-x-auto"></section>
+        <section id="divisionsView" class="hidden rounded-2xl bg-white border border-slate-200 p-8 text-center space-y-3"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Unassigned Tray Drawer -->
+  <div id="unassignedDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div class="space-y-3 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="text-sm font-bold text-slate-900">Unassigned Tray</h3>
+        <button onclick="closeUnassigned()" class="text-xs text-slate-500 hover:text-slate-900">Close</button>
+      </div>
+      <div id="unassignedList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Node Dossier Drawer -->
+  <div id="nodeDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="nodeDrawerBody" class="space-y-4"></div>
+    <button onclick="document.getElementById('nodeDrawer').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close</button>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/org-data.js"></script>
+  <script src="/public/js/org-visuals.js"></script>
+  <script>
+    renderShell('/public/org-structure.html', 'Org Structure');
+    if (window.lucide) lucide.createIcons();
+
+    let viewTab = 'CANVAS';
+    let roleFilter = 'ALL';
+    let activeTier = null;
+    let zoomLevel = 1;
+
+    function setScope(s) {
+      document.getElementById('sBranch').className = s === 'BRANCH' ? 'px-3 py-1 rounded-md text-xs font-medium bg-slate-900 text-white' : 'px-3 py-1 rounded-md text-xs font-medium text-slate-600';
+      document.getElementById('sEntire').className = s === 'ENTIRE' ? 'px-3 py-1 rounded-md text-xs font-medium bg-slate-900 text-white' : 'px-3 py-1 rounded-md text-xs font-medium text-slate-600';
+      renderOrg();
+    }
+    function setRoleFilter(r) { roleFilter = r; renderOrg(); }
+    function setViewTab(v) {
+      viewTab = v;
+      document.getElementById('vCanvas').className = v === 'CANVAS' ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+      document.getElementById('vList').className = v === 'LIST' ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+      document.getElementById('vDiv').className = v === 'DIVISIONS' ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-700' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+      renderOrg();
+    }
+    function toggleTier(t) { activeTier = activeTier === t ? null : t; renderOrg(); }
+    function toggleAnalytics() {
+      const strip = document.getElementById('orgAnalyticsStrip');
+      const hidden = strip.classList.toggle('hidden');
+      document.getElementById('orgAnalyticsBtn').textContent = hidden ? 'Show Analytics' : 'Hide Analytics';
+    }
+    function toggleActivity() { alert('Team Activity: 6 online · 2 away · 0 blocked'); }
+    function zoomCanvas(delta) { zoomLevel = Math.max(0.7, Math.min(1.3, zoomLevel + delta)); applyZoom(); }
+    function applyZoom() { document.getElementById('treeContainer').style.transform = `scale(${zoomLevel})`; }
+    function openUnassigned() { document.getElementById('unassignedDrawer').classList.remove('hidden'); renderUnassigned(); }
+    function closeUnassigned() { document.getElementById('unassignedDrawer').classList.add('hidden'); }
+
+    function assignMember(uId) {
+      const mgrId = document.getElementById(`mgr-${uId}`).value;
+      window.OrgStore.assignUnassigned(uId, mgrId);
+      renderUnassigned();
+      renderOrg();
+    }
+
+    function renderUnassigned() {
+      const managers = window.OrgStore.nodes.filter((n) => n.role === 'STAFF');
+      document.getElementById('unassignedList').innerHTML = window.OrgStore.unassigned.map((u) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex justify-between"><span class="font-semibold text-xs">${u.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">${u.role}</span></div>
+          <p class="text-[11px] text-slate-500">${u.designation} · ${u.domain}</p>
+          <div class="flex gap-1.5">
+            <select id="mgr-${u.id}" class="flex-1 px-2 py-1 rounded border border-slate-200 text-xs">${managers.map((m) => `<option value="${m.id}">${m.name}</option>`).join('')}</select>
+            <button onclick="assignMember('${u.id}')" class="px-2.5 py-1 rounded bg-blue-600 text-white text-xs font-medium">Assign</button>
+          </div>
+        </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">All members assigned!</p>';
+    }
+
+    function openNodeDrawer(id) {
+      const n = window.OrgStore.nodes.find((x) => x.id === id);
+      if (!n) return;
+      const mgr = window.OrgStore.nodes.find((x) => x.id === n.managerId);
+      document.getElementById('nodeDrawerBody').innerHTML = `
+        <div class="border-b border-slate-200 pb-3">
+          <p class="text-sm font-bold text-slate-900">${n.name}</p>
+          <p class="text-xs text-slate-500">${n.designation} · ${n.domain}</p>
+        </div>
+        <div class="text-xs space-y-2">
+          <p><strong>Role:</strong> ${n.role} (${n.tier})</p>
+          <p><strong>Reports To:</strong> ${mgr ? mgr.name : 'Executive Root'}</p>
+          <p><strong>Direct Reportees:</strong> ${n.directCount} · <strong>Team:</strong> ${n.teamCount}</p>
+        </div>`;
+      document.getElementById('nodeDrawer').classList.remove('hidden');
+    }
+
+    function renderOrg() {
+      const nodes = window.OrgStore.nodes;
+      const unassignedCnt = window.OrgStore.unassigned.length;
+      const assignedCnt = nodes.length;
+      const totalActive = assignedCnt + unassignedCnt;
+      const pct = Math.round((assignedCnt / (totalActive || 1)) * 100);
+
+      document.getElementById('unassignedBadge').textContent = unassignedCnt;
+      document.getElementById('unassignedAlertBtn').textContent = `${unassignedCnt} Unassigned →`;
+      document.getElementById('coverageText').textContent = `${assignedCnt} / ${totalActive} Assigned`;
+      document.getElementById('coverageRing').style.background = `conic-gradient(#2563eb ${pct}%, #e2e8f0 0%)`;
+      document.getElementById('coverageRing').firstElementChild.textContent = `${pct}%`;
+      document.getElementById('structureSummary').textContent = `Active Structure · ${assignedCnt} assigned · ${unassignedCnt} unassigned (${totalActive} active) · ${window.OrgStore.divisions.length} departments`;
+      document.getElementById('minimapLabel').textContent = `MINIMAP (${nodes.length})`;
+
+      const empCnt = [...nodes, ...window.OrgStore.unassigned].filter((x) => x.role === 'STAFF').length;
+      const intCnt = [...nodes, ...window.OrgStore.unassigned].filter((x) => x.role === 'INTERN').length;
+      window.OrgVisuals.renderRatioDonut(empCnt, intCnt);
+
+      const q = document.getElementById('orgSearch').value.toLowerCase();
+      const visible = nodes.filter((n) => {
+        if (roleFilter !== 'ALL' && n.role !== roleFilter) return false;
+        if (activeTier && n.tier !== activeTier) return false;
+        if (q && !(`${n.name} ${n.designation} ${n.domain}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const canvasEl = document.getElementById('canvasView');
+      const listEl = document.getElementById('listView');
+      const divEl = document.getElementById('divisionsView');
+
+      if (viewTab === 'CANVAS') {
+        canvasEl.classList.remove('hidden'); listEl.classList.add('hidden'); divEl.classList.add('hidden');
+        const roots = visible.filter((n) => !n.managerId || !visible.some((p) => p.id === n.managerId));
+        document.getElementById('treeContainer').innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${roots.map((r) => {
+              const children = visible.filter((c) => c.managerId === r.id);
+              return `
+                <div class="space-y-3">
+                  <div onclick="openNodeDrawer('${r.id}')" class="rounded-xl bg-white border border-slate-200 border-t-4 border-t-slate-900 p-3.5 shadow-xs hover:-translate-y-0.5 transition cursor-pointer">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-xs text-slate-900">${r.name}</span>
+                      <span class="h-2 w-2 rounded-full ${r.presence === 'online' ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">${r.designation}</p>
+                    <div class="mt-2 pt-2 border-t border-slate-100 flex justify-between text-[10px] text-slate-500">
+                      <span>${r.domain}</span><span>${r.directCount} direct · ${r.teamCount} team</span>
+                    </div>
+                  </div>
+                  ${children.length ? `<div class="pl-4 border-l-2 border-blue-200 space-y-2">
+                    ${children.map((c) => `
+                      <div onclick="openNodeDrawer('${c.id}')" class="rounded-xl bg-white border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-xs hover:-translate-y-0.5 transition cursor-pointer">
+                        <div class="flex items-center justify-between">
+                          <span class="font-bold text-xs text-slate-900">${c.name}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[9px] font-semibold">${c.role}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">${c.designation}</p>
+                      </div>`).join('')}
+                  </div>` : ''}
+                </div>`;
+            }).join('')}
+          </div>`;
+      } else if (viewTab === 'LIST') {
+        canvasEl.classList.add('hidden'); listEl.classList.remove('hidden'); divEl.classList.add('hidden');
+        listEl.innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr><th class="py-2.5 px-4">Name</th><th class="py-2.5 px-4">Role</th><th class="py-2.5 px-4">Tier</th><th class="py-2.5 px-4">Domain</th></tr></thead><tbody>${visible.map((n) => `<tr class="border-b border-slate-100"><td class="py-2.5 px-4 font-semibold">${n.name}</td><td class="py-2.5 px-4">${n.role}</td><td class="py-2.5 px-4">${n.tier}</td><td class="py-2.5 px-4">${n.domain}</td></tr>`).join('')}</tbody></table>`;
+      } else {
+        canvasEl.classList.add('hidden'); listEl.classList.add('hidden'); divEl.classList.remove('hidden');
+        divEl.innerHTML = `<p class="text-sm font-bold text-slate-900">No Divisions Created Yet</p><p class="text-xs text-slate-500">Organize unassigned units into structured divisions.</p><button onclick="alert('Create Division modal ready')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-medium">+ Create Division</button>`;
+      }
+    }
+
+    renderOrg();
+  </script>
+</body>
+</html>

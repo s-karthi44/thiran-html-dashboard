@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Employees today</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .flip-card { perspective: 1000px; }
+    .flip-inner { transition: transform 0.55s; transform-style: preserve-3d; position: relative; }
+    .flip-card:hover .flip-inner { transform: rotateX(4deg) rotateY(-4deg); }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); position: absolute; inset: 0; }
+    .iso-floor { transform: rotateX(48deg) rotateZ(-28deg); transform-style: preserve-3d; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <!-- Page Header -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] text-slate-400 font-medium">CEO &gt;</p>
+            <h1 class="text-xl font-bold text-slate-900">Employees today</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleSimulate()" id="simBtn" class="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold hover:bg-indigo-100 transition">
+              Simulate Live Day
+            </button>
+            <a href="/people.html" class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i> Directory
+            </a>
+          </div>
+        </section>
+
+        <!-- Row 1: 4 Interactive CSS 3D Tilt/Flip KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner h-24">
+              <div class="flip-front h-full rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between">
+                <span class="text-[10px] font-bold tracking-wider text-indigo-600 uppercase">Total Monitored</span>
+                <p id="kpiTotal" class="text-2xl font-bold text-slate-900">10</p>
+                <span class="text-[11px] text-slate-400">Click card to flip</span>
+              </div>
+              <div class="flip-back h-full rounded-2xl bg-indigo-600 text-white p-4 flex flex-col justify-center">
+                <p class="text-xs font-semibold">Roster Breakdown</p>
+                <p class="text-[11px] text-indigo-100 mt-1">Staff: 7 · Mentors: 2 · Admin: 1</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner h-24">
+              <div class="flip-front h-full rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between">
+                <span class="text-[10px] font-bold tracking-wider text-teal-600 uppercase">Checked In Today</span>
+                <p id="kpiChecked" class="text-2xl font-bold text-slate-900">0 / 10</p>
+                <span id="kpiCheckedPct" class="text-[11px] text-teal-600 font-medium">0% live attendance</span>
+              </div>
+              <div class="flip-back h-full rounded-2xl bg-teal-600 text-white p-4 flex flex-col justify-center">
+                <p class="text-xs font-semibold">Shift Window</p>
+                <p class="text-[11px] text-teal-100 mt-1">09:30–18:30 IST · MON–SAT</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner h-24">
+              <div class="flip-front h-full rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between">
+                <span class="text-[10px] font-bold tracking-wider text-violet-600 uppercase">Worklog Readiness</span>
+                <p id="kpiWorklog" class="text-2xl font-bold text-slate-900">0 Submitted</p>
+                <span id="kpiNoPlan" class="text-[11px] text-slate-400">10 no plan yet</span>
+              </div>
+              <div class="flip-back h-full rounded-2xl bg-violet-600 text-white p-4 flex flex-col justify-center">
+                <p class="text-xs font-semibold">EOD Compliance</p>
+                <p class="text-[11px] text-violet-100 mt-1">Min 20 chars daily summary</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner h-24">
+              <div class="flip-front h-full rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-between">
+                <span class="text-[10px] font-bold tracking-wider text-amber-600 uppercase">Active Task Load</span>
+                <p id="kpiTasks" class="text-2xl font-bold text-slate-900">27 Active</p>
+                <span class="text-[11px] text-slate-500">Top: jeeva (9 active)</span>
+              </div>
+              <div class="flip-back h-full rounded-2xl bg-amber-500 text-white p-4 flex flex-col justify-center">
+                <p class="text-xs font-semibold">Load Distribution</p>
+                <p class="text-[11px] text-amber-50 mt-1">4 members carrying 27 tasks</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Mid-3D Isometric Desk Floor (5 Cols) + Chart.js (7 Cols) -->
+        <section class="grid grid-cols-12 gap-4">
+          <div class="col-span-12 lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Live Presence Pod (3D Desks)</h2>
+                <p class="text-[11px] text-slate-500">10-desk pods · Hover for details · Click to locate</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px]" id="podStatusFilter">
+                  <button onclick="setPodFilter('ALL')" class="px-2 py-0.5 rounded-md bg-white text-slate-900 font-medium shadow-2xs">All</button>
+                  <button onclick="setPodFilter('ACTIVE')" class="px-2 py-0.5 rounded-md text-slate-600">Active</button>
+                  <button onclick="setPodFilter('INACTIVE')" class="px-2 py-0.5 rounded-md text-slate-600">Inactive</button>
+                </div>
+                <div class="flex items-center gap-1 bg-slate-100 px-1.5 py-0.5 rounded-lg text-[11px]">
+                  <button onclick="changePod(-1)" class="px-1.5 text-slate-600 hover:text-slate-900 font-bold">&lsaquo;</button>
+                  <span id="podLabel" class="font-semibold text-slate-700">Pod 1 of 3</span>
+                  <button onclick="changePod(1)" class="px-1.5 text-slate-600 hover:text-slate-900 font-bold">&rsaquo;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="h-[205px] rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden relative" style="background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%); background-image: linear-gradient(to right, rgba(148,163,184,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.12) 1px, transparent 1px); background-size: 24px 24px;">
+              <div id="deskGrid" class="iso-floor grid grid-cols-5 gap-3 p-4"></div>
+              <div id="deskTooltip" class="hidden absolute bottom-2 left-3 right-3 px-3 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700 text-[11px] text-slate-100 text-center shadow-lg"></div>
+            </div>
+
+            <div id="podLegend" class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 pt-1"></div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-slate-900">Workforce Load &amp; Presence</h2>
+              <div class="flex bg-slate-100 p-0.5 rounded-lg">
+                <button onclick="setChartMode('LOAD')" id="cLoadBtn" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-indigo-700 shadow-xs">Task Load by Employee</button>
+                <button onclick="setChartMode('ATT')" id="cAttBtn" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600">Attendance &amp; Worklog</button>
+              </div>
+            </div>
+            <div class="h-[200px]"><canvas id="monitoringChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Row 3: Filter Bar + Employee Table -->
+        <section class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <input id="empSearch" oninput="renderPage()" placeholder="Name, role, email or department" class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs outline-none w-full max-w-xs" />
+            <div class="flex flex-wrap gap-1.5" id="filterPills"></div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-4 font-medium">EMPLOYEE</th>
+                  <th class="py-2.5 px-4 font-medium">DEPARTMENT</th>
+                  <th class="py-2.5 px-4 font-medium">DAILY ATTENDANCE</th>
+                  <th class="py-2.5 px-4 font-medium">WORKLOG STATUS</th>
+                  <th class="py-2.5 px-4 font-medium">TASK EXECUTION</th>
+                  <th class="py-2.5 px-4 font-medium text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="empTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Quick Dossier Drawer -->
+  <div id="dossierDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="dossierContent" class="space-y-4"></div>
+    <button onclick="closeDossier()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close Dossier</button>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/monitoring-data.js"></script>
+  <script src="/public/js/monitoring-visuals.js"></script>
+  <script>
+    renderShell('/public/employee-monitoring.html', 'Employees today');
+    if (window.lucide) lucide.createIcons();
+
+    let activeFilter = 'ALL';
+    let chartMode = 'LOAD';
+    let highlightedId = null;
+    let podPage = 0;
+    let podFilter = 'ALL';
+
+    function setPodFilter(pf) {
+      podFilter = pf;
+      podPage = 0;
+      renderPage();
+    }
+    function changePod(delta) {
+      podPage += delta;
+      renderPage();
+    }
+
+    function toggleSimulate() {
+      window.MonitoringStore.liveSimulated = !window.MonitoringStore.liveSimulated;
+      const btn = document.getElementById('simBtn');
+      btn.textContent = window.MonitoringStore.liveSimulated ? 'Reset to Default (0 Checked In)' : 'Simulate Live Day';
+      renderPage();
+    }
+    function setFilter(f) { activeFilter = f; renderPage(); }
+    function setChartMode(m) {
+      chartMode = m;
+      document.getElementById('cLoadBtn').className = m === 'LOAD' ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-indigo-700 shadow-xs' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+      document.getElementById('cAttBtn').className = m === 'ATT' ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-indigo-700 shadow-xs' : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600';
+      renderPage();
+    }
+    function openDossier(id) {
+      const emp = window.MonitoringStore.getEmployees().find((e) => e.id === id);
+      if (!emp) return;
+      document.getElementById('dossierContent').innerHTML = `
+        <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+          <div class="h-10 w-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">${emp.name.charAt(0).toUpperCase()}</div>
+          <div><p class="text-sm font-bold text-slate-900">${emp.name}</p><p class="text-xs text-slate-500">${emp.role} · ${emp.email}</p></div>
+        </div>
+        <div class="space-y-2 text-xs">
+          <p><strong>Department:</strong> ${emp.department}</p>
+          <p><strong>Attendance:</strong> ${emp.attendance.state.replace(/_/g, ' ')} ${emp.attendance.checkInAt ? `(${emp.attendance.checkInAt})` : ''}</p>
+          <p><strong>Worklog:</strong> ${emp.worklogState.replace(/_/g, ' ')}</p>
+          <p><strong>Active Tasks:</strong> ${emp.activeTasks}</p>
+        </div>`;
+      document.getElementById('dossierDrawer').classList.remove('hidden');
+    }
+    function closeDossier() { document.getElementById('dossierDrawer').classList.add('hidden'); }
+
+    function renderPage() {
+      const emps = window.MonitoringStore.getEmployees();
+      const checkedCount = emps.filter((e) => e.attendance.state === 'checked_in').length;
+      const reviewCount = emps.filter((e) => e.worklogState === 'submitted' || e.worklogState === 'in_progress').length;
+      const blockedCount = emps.filter((e) => e.blockedTasks > 0).length;
+      const submittedCount = emps.filter((e) => e.worklogState === 'submitted').length;
+
+      document.getElementById('kpiChecked').textContent = `${checkedCount} / ${emps.length}`;
+      document.getElementById('kpiCheckedPct').textContent = `${Math.round((checkedCount / emps.length) * 100)}% live attendance`;
+      document.getElementById('kpiWorklog').textContent = `${submittedCount} Submitted`;
+      document.getElementById('kpiNoPlan').textContent = `${emps.length - reviewCount} no plan yet`;
+
+      // 3D Isometric Desks (Dynamic 10-desk Pods)
+      const podFiltered = emps.filter((e) => {
+        if (podFilter === 'ACTIVE') return e.attendance.state === 'checked_in' || e.attendance.state === 'on_break';
+        if (podFilter === 'INACTIVE') return e.attendance.state === 'not_checked_in';
+        return true;
+      });
+      const totalPods = Math.max(1, Math.ceil(podFiltered.length / 10));
+      if (podPage >= totalPods) podPage = totalPods - 1;
+      if (podPage < 0) podPage = 0;
+      document.getElementById('podLabel').textContent = `Pod ${podPage + 1} of ${totalPods}`;
+      const podSlice = podFiltered.slice(podPage * 10, podPage * 10 + 10);
+
+      document.getElementById('deskGrid').innerHTML = podSlice.map((e) => {
+        const initials = e.name.replace(/[^A-Za-z ]/g, '').trim().split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'U';
+        const isBlocked = e.blockedTasks > 0;
+        const isActive = e.attendance.state === 'checked_in' && !isBlocked;
+        const isBreak = e.attendance.state === 'on_break' && !isBlocked;
+        const deskStyle = isBlocked
+          ? 'transform: translateZ(4px); border-color:#f43f5e; background:#fff1f2; box-shadow:0 6px 14px rgba(244,63,94,0.22);'
+          : isActive
+          ? 'transform: translateZ(8px); border-color:#10b981; background:#ecfdf5; box-shadow:0 8px 18px rgba(16,185,129,0.28);'
+          : isBreak
+          ? 'transform: translateZ(4px); border-color:#f59e0b; background:#fffbeb; box-shadow:0 6px 14px rgba(245,158,11,0.22);'
+          : 'transform: translateZ(0px); border-color:#cbd5e1; background:#e2e8f0;';
+        const screenColor = isBlocked ? 'bg-rose-500' : isActive ? 'bg-emerald-500' : isBreak ? 'bg-amber-400' : 'bg-slate-400';
+        const dotColor = isBlocked ? 'bg-rose-500' : isActive ? 'bg-emerald-500 animate-pulse' : isBreak ? 'bg-amber-500' : 'bg-slate-400';
+
+        return `<div
+          onmouseenter="document.getElementById('deskTooltip').classList.remove('hidden'); document.getElementById('deskTooltip').textContent='${e.name} · ${e.role} · ${e.department} · ${e.attendance.state.replace(/_/g, ' ')} · ${e.activeTasks} active'"
+          onmouseleave="document.getElementById('deskTooltip').classList.add('hidden')"
+          onclick="activeFilter='ALL'; highlightedId='${e.id}'; renderPage(); document.getElementById('row-${e.id}')?.scrollIntoView({behavior:'smooth', block:'center'})"
+          style="${deskStyle}"
+          class="w-12 h-9 rounded-lg border flex flex-col items-center justify-center gap-0.5 cursor-pointer hover:scale-110 transition relative">
+          <span class="absolute -top-1 -right-1 h-2 w-2 rounded-full ${dotColor}"></span>
+          <div class="w-7 h-2.5 rounded-xs ${screenColor}"></div>
+          <span class="text-[8px] font-bold ${isActive || isBreak || isBlocked ? 'text-slate-800' : 'text-slate-500'}">${initials}</span>
+        </div>`;
+      }).join('');
+
+      const activeCnt = emps.filter((e) => e.attendance.state === 'checked_in' && e.blockedTasks === 0).length;
+      const breakCnt = emps.filter((e) => e.attendance.state === 'on_break' && e.blockedTasks === 0).length;
+      const inactiveCnt = emps.filter((e) => e.attendance.state === 'not_checked_in').length;
+      document.getElementById('podLegend').innerHTML = `
+        <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Active (${activeCnt})</span>
+        <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Break (${breakCnt})</span>
+        <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-rose-500"></span> Blocked (${blockedCount})</span>
+        <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-slate-400"></span> Inactive (${inactiveCnt})</span>`;
+
+      window.MonitoringVisuals.renderChart(chartMode, emps);
+
+      // Filter Pills
+      const pills = [
+        { id: 'ALL', label: `All (${emps.length})` },
+        { id: 'CHECKED', label: `Checked in (${checkedCount})` },
+        { id: 'REVIEW', label: `Work to review (${reviewCount})` },
+        { id: 'BLOCKED', label: `Blocked (${blockedCount})` },
+      ];
+      document.getElementById('filterPills').innerHTML = pills.map((p) => `
+        <button onclick="setFilter('${p.id}')" class="px-3 py-1 rounded-full text-xs font-medium ${activeFilter === p.id ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">${p.label}</button>`).join('');
+
+      const q = document.getElementById('empSearch').value.toLowerCase();
+      const filtered = emps.filter((e) => {
+        if (activeFilter === 'CHECKED' && e.attendance.state !== 'checked_in') return false;
+        if (activeFilter === 'REVIEW' && e.worklogState === 'no_plan') return false;
+        if (activeFilter === 'BLOCKED' && e.blockedTasks === 0) return false;
+        if (q && !(`${e.name} ${e.role} ${e.email} ${e.department}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('empTableBody').innerHTML = filtered.map((e) => `
+        <tr id="row-${e.id}" class="border-b border-slate-100 ${highlightedId === e.id ? 'bg-indigo-50/70' : 'hover:bg-slate-50/70'}">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2.5">
+              <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-semibold shrink-0">${e.name.charAt(0).toUpperCase()}</div>
+              <div><p class="font-semibold text-slate-900">${e.name}</p><p class="text-[11px] text-slate-500">${e.role} · ${e.email}</p></div>
+            </div>
+          </td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px]">${e.department}</span></td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] ${e.attendance.state === 'checked_in' ? 'bg-teal-50 text-teal-700' : e.attendance.state === 'on_break' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600'}">${e.attendance.state.replace(/_/g, ' ')}</span></td>
+          <td class="py-3 px-4 text-slate-500">${e.worklogState.replace(/_/g, ' ')}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-slate-800 w-14">${e.activeTasks} active</span>
+              <div class="w-16 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-indigo-600" style="width:${Math.min(100, e.activeTasks * 10)}%"></div></div>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="openDossier('${e.id}')" class="px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-medium">Profile &gt;</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>

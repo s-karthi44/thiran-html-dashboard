@@ -1,0 +1,9 @@
+{
+  "name": "thiran-html-dashboard",
+  "version": "1.0.0",
+  "description": "Multi-page HTML + Chart.js + Node.js Dashboard for Thiran by Tarcin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

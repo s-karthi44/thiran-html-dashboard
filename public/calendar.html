@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational Calendar &amp; Commitments — Thiran by Tarcin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .cal-cell { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .cal-cell:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08); }
+    .cal-cell:hover .quick-add-btn { opacity: 1; }
+    .quick-add-btn { opacity: 0; transition: opacity 0.15s ease; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased">
+  <div class="flex min-h-screen">
+    <!-- Sidebar injected by shared.js -->
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0 transition-all duration-200"></aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="h-16 bg-white border-b border-slate-200/80 sticky top-0 z-30 px-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button onclick="toggleSidebar()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Toggle Sidebar">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs text-slate-500 w-full max-w-md">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <input type="text" placeholder="Search people, projects, tasks, or type a command..." class="bg-transparent border-none outline-none text-xs text-slate-700 placeholder:text-slate-400 w-full" />
+            <kbd class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold rounded bg-white border border-slate-200 text-slate-500 shrink-0">⌘ K</kbd>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button class="relative p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-4 min-w-[16px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center leading-none">2</span>
+          </button>
+          <button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition" title="Messages">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+          </button>
+          <div class="hidden sm:flex items-center gap-2.5 pl-3 ml-1 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">T</div>
+          </div>
+          <button class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition" title="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-5">
+        <!-- 1. Page Header -->
+        <div class="flex flex-col gap-3">
+          <div>
+            <div class="text-xs font-medium text-slate-500 flex items-center gap-1.5 mb-1">
+              <span>Home</span>
+              <span class="text-slate-400">/</span>
+              <span class="text-slate-700 font-semibold">Operational Calendar</span>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Operational Calendar &amp; Commitments</h1>
+            <p class="text-sm text-slate-500 mt-1 max-w-4xl">
+              Live task deadlines, project milestones, approved leaves, 1:1 check-ins, reviews, recurring templates, and holidays — resolved from your working policy without duplicate schedules.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+            <button onclick="openScheduleDrawer()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-sm transition">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-indigo-600"></i>
+              My Working Schedule
+            </button>
+            <button onclick="openAddEventModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-xs font-semibold text-white hover:from-blue-700 hover:to-indigo-700 shadow-sm shadow-blue-600/20 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              Add Holiday / Event
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Vibrant Working Policy & December Capacity Strip -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <!-- Left: Color-Coded Day Policy Matrix -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Working Days:</span>
+            <div id="policyDayMatrix" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <!-- Middle: Standard Hours & Loop Pills -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50/80 text-blue-700 border border-blue-200/70 font-medium">
+              <i data-lucide="clock-3" class="w-3.5 h-3.5 text-blue-600"></i>
+              09:30 – 18:30 (Asia/Kolkata)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-50/80 text-violet-700 border border-violet-200/70 font-medium">
+              <i data-lucide="repeat" class="w-3.5 h-3.5 text-violet-600"></i>
+              Default Developmental Loop (WEEKLY)
+            </span>
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Plan MON</span>
+              <span class="text-slate-300">·</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-500"></span>Reflect FRI</span>
+            </span>
+          </div>
+
+          <!-- Right: December Working-Day Mini Ring (38x38 SVG Radial Gauge) -->
+          <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200" title="December: 26 Working Days · 4 Off Sundays · 1 Public Holiday">
+            <div class="relative w-[38px] h-[38px] flex items-center justify-center">
+              <svg class="w-[38px] h-[38px] -rotate-90" viewBox="0 0 38 38">
+                <circle cx="19" cy="19" r="15" fill="none" stroke="#E2E8F0" stroke-width="4" />
+                <circle cx="19" cy="19" r="15" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="79 94.2" stroke-linecap="round" />
+                <circle cx="19" cy="19" r="15" fill="none" stroke="#F43F5E" stroke-width="4" stroke-dasharray="3 94.2" stroke-dashoffset="-80" stroke-linecap="round" />
+              </svg>
+              <span class="absolute text-[10px] font-bold text-slate-800">26d</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[11px] font-bold text-slate-800">Dec Capacity</div>
+              <div class="text-[10px] text-slate-500">4 off · 1 holiday</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Scope Tabs, Month Navigator & Color-Coded Category Filter Pills -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200">
+            <!-- 4 Underline Scope Tabs -->
+            <div id="scopeTabs" class="flex items-center gap-6 overflow-x-auto">
+              <button data-scope="my" class="scope-tab pb-2.5 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 transition whitespace-nowrap">My Calendar</button>
+              <button data-scope="team" class="scope-tab pb-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap">Team Calendar</button>
+              <button data-scope="timeline" class="scope-tab pb-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap">Project Timeline</button>
+              <button data-scope="org" class="scope-tab pb-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition whitespace-nowrap">Organisation Calendar</button>
+            </div>
+
+            <!-- Right Controls: Cadence Anchors Toggle + Month Navigator -->
+            <div class="flex items-center gap-2.5 pb-2">
+              <button id="cadenceToggleBtn" onclick="toggleCadenceAnchors()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Cadence Anchors: ON
+              </button>
+              <div class="inline-flex items-center bg-white border border-slate-200 rounded-xl px-1.5 py-1 shadow-sm">
+                <button onclick="shiftMonth(-1)" class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 transition" title="Previous Month">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="monthLabel" class="px-3 text-xs font-bold text-slate-800 min-w-[110px] text-center">December 2026</span>
+                <button onclick="shiftMonth(1)" class="p-1 rounded-lg hover:bg-slate-100 text-slate-600 transition" title="Next Month">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 Color-Coded Category Filter Pills -->
+          <div id="categoryPills" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- 4. Main 2-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left (8 Cols): Calendar Grid OR Project Timeline Gantt -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div id="calendarGridWrapper"></div>
+            <div id="ganttTimelineWrapper" class="hidden p-5"></div>
+          </div>
+
+          <!-- Right (4 Cols): 3 Stacked Visual Cards -->
+          <div class="lg:col-span-4 space-y-4">
+            <!-- Card 1: Commitments & Events -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center">
+                    <i data-lucide="calendar-days" class="w-4 h-4 text-blue-600"></i>
+                  </div>
+                  <h2 id="commitmentsTitle" class="text-sm font-bold text-slate-900">Commitments &amp; Events (1)</h2>
+                </div>
+                <span id="scopeTagBadge" class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">PERSONAL</span>
+              </div>
+              <div id="commitmentsList" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Card 2: December Schedule & Category Mix (Chart.js Thick Quantro Donut) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">December Schedule &amp; Category Mix</h3>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">31 Days</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="relative w-28 h-28 shrink-0">
+                  <canvas id="calendarMixDonut"></canvas>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span class="text-lg font-extrabold text-slate-900 leading-none">31</span>
+                    <span class="text-[10px] font-medium text-slate-400 mt-0.5">Dec Days</span>
+                  </div>
+                </div>
+                <div id="calendarDonutLegend" class="flex-1 space-y-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Card 3: 4-Week Rhythm & Density Heatmap (W49 - W52) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">4-Week Rhythm &amp; Density Heatmap</h3>
+                <span class="text-[10px] text-slate-400 font-medium">M T W T F S S</span>
+              </div>
+              <div id="weeklyHeatmap" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Synced Pill -->
+  <div class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-lg text-xs font-medium text-slate-600">
+    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    All changes synced
+  </div>
+
+  <!-- Add Holiday / Event Modal -->
+  <div id="addEventModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Add Holiday / Operational Event</h3>
+        <button onclick="closeAddEventModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addEventForm" onsubmit="handleAddEvent(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Title *</label>
+          <input id="evtTitle" type="text" required placeholder="e.g., Year-End Townhall or Sprint Demo" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+            <select id="evtCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+              <option value="holiday">Holiday</option>
+              <option value="task">Task Deadline</option>
+              <option value="milestone">Milestone</option>
+              <option value="leave">Leave &amp; Cover</option>
+              <option value="meeting">Meeting &amp; 1:1</option>
+              <option value="review">Review</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+            <input id="evtDate" type="date" value="2026-12-15" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Scope</label>
+          <select id="evtScope" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+            <option value="my">My Calendar</option>
+            <option value="team">Team Calendar</option>
+            <option value="all">Organisation Calendar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
+          <textarea id="evtNotes" rows="2" placeholder="Optional context or participants..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddEventModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-xs font-semibold text-white hover:from-blue-700 hover:to-indigo-700 shadow-sm">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Working Schedule Drawer -->
+  <div id="scheduleDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 p-6 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Working Policy &amp; Shift Inspector</h3>
+              <p class="text-xs text-slate-500">Asia/Kolkata · 6-Day Operating Cadence</p>
+            </div>
+          </div>
+          <button onclick="closeScheduleDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Standard Shift</span><span class="font-bold text-slate-800">09:30 – 18:30 IST</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Operating Model</span><span class="font-bold text-violet-700">Default Developmental Loop</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Weekly Anchors</span><span class="font-bold text-emerald-700">Plan MON · Reflect FRI</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Off Day</span><span class="font-bold text-rose-600">Sunday (Weekly Off)</span></div>
+        </div>
+      </div>
+      <button onclick="closeScheduleDrawer()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Close Inspector</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/shared.js"></script>
+  <script src="/public/js/calendar-data.js"></script>
+  <script src="/public/js/calendar-visuals.js"></script>
+  <script>
+    const state = {
+      scope: 'my',
+      category: 'all',
+      cadenceOn: true,
+      selectedDate: '2026-12-14',
+      monthIndex: 11, // December (0-indexed)
+      year: 2026
+    };
+
+    const MONTHS = [
+      { name: 'November 2026', year: 2026, month: 10, days: 30, startOffset: 6 },
+      { name: 'December 2026', year: 2026, month: 11, days: 31, startOffset: 1 }, // Dec 1 = Tue (Mon=0, Tue=1)
+      { name: 'January 2027', year: 2027, month: 0, days: 31, startOffset: 4 }
+    ];
+    let currentMonthPos = 1;
+
+    function renderPolicyStrip() {
+      const container = document.getElementById('policyDayMatrix');
+      const colorMap = {
+        emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        teal: 'bg-teal-50 text-teal-700 border-teal-200',
+        indigo: 'bg-indigo-50/70 text-indigo-700 border-indigo-200/80',
+        sky: 'bg-sky-50 text-sky-700 border-sky-200',
+        rose: 'bg-rose-50/70 text-rose-500 border-rose-200/80 opacity-80'
+      };
+      container.innerHTML = window.CalendarStore.workingPolicy.days.map(d => `
+        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-bold ${colorMap[d.color]}">
+          ${d.label}
+          ${d.tag ? `<span class="text-[9px] font-semibold px-1 py-0.2 rounded bg-white/80">${d.tag}</span>` : ''}
+        </span>
+      `).join('');
+    }
+
+    function getScopedEvents() {
+      return window.CalendarStore.events.filter(e => {
+        if (state.scope === 'my') return e.scope === 'all' || e.scope === 'my';
+        if (state.scope === 'team') return e.scope === 'all' || e.scope === 'team';
+        return true; // org or timeline
+      });
+    }
+
+    function getFilteredEvents() {
+      const scoped = getScopedEvents();
+      if (state.category === 'all') return scoped;
+      return scoped.filter(e => e.category === state.category);
+    }
+
+    function renderCategoryPills() {
+      const scoped = getScopedEvents();
+      const cats = [
+        { key: 'all', label: 'All', dot: null },
+        { key: 'task', label: 'Tasks', dot: 'bg-blue-600', active: 'bg-blue-50 text-blue-700 border-blue-300' },
+        { key: 'milestone', label: 'Milestones', dot: 'bg-violet-600', active: 'bg-violet-50 text-violet-700 border-violet-300' },
+        { key: 'leave', label: 'Leaves & Cover', dot: 'bg-fuchsia-500', active: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-300' },
+        { key: 'meeting', label: 'Meetings & 1:1', dot: 'bg-amber-500', active: 'bg-amber-50 text-amber-700 border-amber-300' },
+        { key: 'review', label: 'Reviews', dot: 'bg-cyan-500', active: 'bg-cyan-50 text-cyan-700 border-cyan-300' },
+        { key: 'recurring', label: 'Recurring', dot: 'bg-teal-600', active: 'bg-teal-50 text-teal-700 border-teal-300' },
+        { key: 'holiday', label: 'Holidays & Events', dot: 'bg-rose-500', active: 'bg-rose-50 text-rose-700 border-rose-300' }
+      ];
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = cats.map(c => {
+        const count = c.key === 'all' ? scoped.length : scoped.filter(e => e.category === c.key).length;
+        const isActive = state.category === c.key;
+        const cls = isActive
+          ? (c.key === 'all' ? 'bg-slate-900 text-white border-slate-900' : `${c.active} font-bold shadow-xs`)
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        return `
+          <button onclick="setCategory('${c.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition ${cls}">
+            ${c.dot ? `<span class="w-2 h-2 rounded-full ${c.dot}"></span>` : ''}
+            <span>${c.label}</span>
+            <span class="text-[11px] opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCalendarGrid() {
+      const m = MONTHS[currentMonthPos];
+      document.getElementById('monthLabel').textContent = m.name;
+      const events = getFilteredEvents();
+      const wrapper = document.getElementById('calendarGridWrapper');
+
+      const headers = [
+        { label: 'MON', cls: 'bg-emerald-50/70 text-emerald-700' },
+        { label: 'TUE', cls: 'bg-slate-50 text-slate-600' },
+        { label: 'WED', cls: 'bg-slate-50 text-slate-600' },
+        { label: 'THU', cls: 'bg-slate-50 text-slate-600' },
+        { label: 'FRI', cls: 'bg-teal-50/70 text-teal-700' },
+        { label: 'SAT', cls: 'bg-slate-50 text-slate-600' },
+        { label: 'SUN · OFF', cls: 'bg-rose-50/70 text-rose-600' }
+      ];
+
+      let html = `<div class="grid grid-cols-7 border-b border-slate-200">`;
+      headers.forEach(h => {
+        html += `<div class="py-2.5 px-3 text-[11px] font-bold tracking-wider text-center ${h.cls}">${h.label}</div>`;
+      });
+      html += `</div><div class="grid grid-cols-7">`;
+
+      for (let i = 0; i < m.startOffset; i++) {
+        html += `<div class="min-h-[108px] border-b border-r border-slate-100 bg-slate-50/40"></div>`;
+      }
+
+      for (let d = 1; d <= m.days; d++) {
+        const colIdx = (m.startOffset + d - 1) % 7; // 0=Mon .. 6=Sun
+        const isSun = colIdx === 6;
+        const isMon = colIdx === 0;
+        const isFri = colIdx === 4;
+        const mm = String(m.month + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const dateStr = `${m.year}-${mm}-${dd}`;
+        const isToday = dateStr === '2026-12-14';
+        const isSelected = dateStr === state.selectedDate;
+        const dayEvents = events.filter(e => e.date === dateStr);
+        const hasHoliday = dayEvents.some(e => e.category === 'holiday');
+
+        let cellBg = isSun ? 'bg-slate-50/80' : 'bg-white';
+        let cellBorder = 'border-b border-r border-slate-100';
+        if (hasHoliday) {
+          cellBg = 'bg-rose-50/60 border-l-[3px] border-l-rose-500';
+        } else if (isToday) {
+          cellBg = 'bg-blue-50/50 ring-2 ring-inset ring-blue-600';
+        } else if (isSelected) {
+          cellBg = 'bg-indigo-50/30 ring-1 ring-inset ring-indigo-400';
+        }
+
+        html += `<div onclick="selectDate('${dateStr}')" class="cal-cell min-h-[108px] p-2 ${cellBorder} ${cellBg} cursor-pointer flex flex-col justify-between">`;
+        html += `<div class="flex items-center justify-between">`;
+        if (isToday) {
+          html += `<div class="flex items-center gap-1.5"><span class="w-6 h-6 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">${d}</span><span class="text-[9px] font-extrabold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">TODAY</span></div>`;
+        } else {
+          html += `<span class="text-xs font-bold ${hasHoliday ? 'text-rose-700' : isSun ? 'text-slate-400' : 'text-slate-700'}">${d}</span>`;
+        }
+        html += `<button onclick="event.stopPropagation(); openAddEventModal('${dateStr}')" class="quick-add-btn text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-600">+ Add</button>`;
+        html += `</div>`;
+
+        html += `<div class="space-y-1 mt-1.5">`;
+        if (state.cadenceOn && !hasHoliday && m.month === 11) {
+          if (isMon) {
+            html += `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70 truncate">Plan Loop</div>`;
+          } else if (isFri) {
+            html += `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200/70 truncate">Reflect Loop</div>`;
+          }
+        }
+        dayEvents.slice(0, 2).forEach(ev => {
+          const sem = window.CalendarStore.semanticColors[ev.category] || window.CalendarStore.semanticColors.task;
+          html += `
+            <div class="text-[10px] font-semibold px-1.5 py-1 rounded-md border ${sem.pill} flex items-center justify-between gap-1 truncate">
+              <span class="truncate">${ev.category === 'holiday' ? 'Holiday · ' : ''}${ev.title}</span>
+              ${ev.initials && ev.category !== 'holiday' ? `<span class="shrink-0 w-4 h-4 rounded-full bg-white/90 text-[8px] font-bold flex items-center justify-center">${ev.initials}</span>` : ''}
+            </div>
+          `;
+        });
+        if (dayEvents.length > 2) {
+          html += `<div class="text-[10px] font-semibold text-slate-500 pl-1">+${dayEvents.length - 2} more</div>`;
+        }
+        html += `</div></div>`;
+      }
+
+      html += `</div>`;
+      wrapper.innerHTML = html;
+    }
+
+    function renderGanttTimeline() {
+      const el = document.getElementById('ganttTimelineWrapper');
+      const tracks = window.CalendarStore.ganttTracks;
+      const todayPct = (14 / 31) * 100;
+      const holidayPct = (24.5 / 31) * 100;
+
+      let html = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">December 2026 — Project &amp; Milestone Swimlanes</h3>
+            <p class="text-xs text-slate-500">Horizontal delivery tracks with milestone diamonds and Dec 25 holiday blackout</p>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Today: Dec 14</span>
+        </div>
+        <div class="relative border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-4 overflow-hidden">
+          <!-- Today Vertical Line -->
+          <div class="absolute top-0 bottom-0 border-l-2 border-dashed border-blue-500 z-10 pointer-events-none" style="left: ${todayPct}%"></div>
+          <!-- Dec 25 Holiday Band -->
+          <div class="absolute top-0 bottom-0 bg-rose-100/60 border-x border-rose-200 w-[3.2%] z-0 pointer-events-none" style="left: ${holidayPct}%" title="Dec 25 Christmas Day"></div>
+      `;
+
+      tracks.forEach(t => {
+        const left = ((t.startDay - 1) / 31) * 100;
+        const width = ((t.endDay - t.startDay + 1) / 31) * 100;
+        html += `
+          <div class="relative z-10 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-800">${t.name}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full border ${t.badge} font-medium">${t.owner}</span>
+            </div>
+            <div class="h-7 bg-white rounded-lg border border-slate-200/80 relative flex items-center">
+              <div class="h-4 rounded-full bg-gradient-to-r ${t.gradient} shadow-sm absolute flex items-center justify-end pr-2" style="left: ${left}%; width: ${width}%">
+                <span class="text-[9px] font-bold text-white">Dec ${t.startDay}–${t.endDay}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      el.innerHTML = html;
+    }
+
+    function renderCommitmentsSidebar() {
+      const events = getFilteredEvents();
+      const titleEl = document.getElementById('commitmentsTitle');
+      const badgeEl = document.getElementById('scopeTagBadge');
+      const listEl = document.getElementById('commitmentsList');
+
+      titleEl.textContent = `Commitments & Events (${events.length})`;
+      badgeEl.textContent = state.scope === 'my' ? 'PERSONAL' : state.scope === 'team' ? 'TEAM' : 'ORG';
+
+      if (events.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">No commitments match this filter.</div>`;
+      } else {
+        listEl.innerHTML = events.map(ev => {
+          const sem = window.CalendarStore.semanticColors[ev.category] || window.CalendarStore.semanticColors.task;
+          return `
+            <div class="p-3 rounded-xl border border-slate-200/90 hover:shadow-sm transition bg-white" style="border-left: 4px solid ${sem.hex}; background: linear-gradient(90deg, ${sem.bg} 0%, #FFFFFF 35%);">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${sem.pill}">${ev.categoryLabel} · ${ev.date}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900">${ev.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${ev.subtitle}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.CalendarVisuals.renderMixDonut(events);
+    }
+
+    function renderWeeklyHeatmap() {
+      const weeks = [
+        { label: 'W49', tag: '', cls: 'text-slate-500', days: ['emerald', 'indigo', 'indigo', 'indigo', 'teal', 'sky', 'slate'] },
+        { label: 'W50', tag: '', cls: 'text-slate-500', days: ['emerald', 'indigo', 'indigo', 'cyan', 'teal', 'sky', 'slate'] },
+        { label: 'W51', tag: 'Current', cls: 'text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded', days: ['blue', 'indigo', 'indigo', 'indigo', 'blue', 'sky', 'slate'] },
+        { label: 'W52', tag: 'Holiday', cls: 'text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded', days: ['emerald', 'violet', 'indigo', 'indigo', 'rose', 'sky', 'slate'] }
+      ];
+      const dotColors = {
+        emerald: 'bg-emerald-500',
+        teal: 'bg-teal-500',
+        indigo: 'bg-indigo-400',
+        sky: 'bg-sky-400',
+        blue: 'bg-blue-600',
+        violet: 'bg-violet-500',
+        cyan: 'bg-cyan-500',
+        rose: 'bg-rose-500',
+        slate: 'bg-slate-200'
+      };
+      document.getElementById('weeklyHeatmap').innerHTML = weeks.map(w => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-[95px]">
+            <span class="text-[11px] font-bold text-slate-700">${w.label}</span>
+            ${w.tag ? `<span class="text-[9px] font-bold ${w.cls}">${w.tag}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-7 gap-1.5 flex-1">
+            ${w.days.map(c => `<span class="h-4 rounded ${dotColors[c]}"></span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderPolicyStrip();
+      renderCategoryPills();
+      if (state.scope === 'timeline') {
+        document.getElementById('calendarGridWrapper').classList.add('hidden');
+        document.getElementById('ganttTimelineWrapper').classList.remove('hidden');
+        renderGanttTimeline();
+      } else {
+        document.getElementById('calendarGridWrapper').classList.remove('hidden');
+        document.getElementById('ganttTimelineWrapper').classList.add('hidden');
+        renderCalendarGrid();
+      }
+      renderCommitmentsSidebar();
+      renderWeeklyHeatmap();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Handlers
+    document.querySelectorAll('.scope-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scope = btn.dataset.scope;
+        document.querySelectorAll('.scope-tab').forEach(b => {
+          b.classList.remove('border-blue-600', 'text-blue-600', 'font-semibold');
+          b.classList.add('border-transparent', 'text-slate-500', 'font-medium');
+        });
+        btn.classList.add('border-blue-600', 'text-blue-600', 'font-semibold');
+        btn.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
+        renderAll();
+      });
+    });
+
+    function setCategory(cat) { state.category = cat; renderAll(); }
+    function selectDate(dateStr) { state.selectedDate = dateStr; renderCalendarGrid(); }
+    function shiftMonth(delta) {
+      currentMonthPos = Math.max(0, Math.min(MONTHS.length - 1, currentMonthPos + delta));
+      renderAll();
+    }
+    function toggleCadenceAnchors() {
+      state.cadenceOn = !state.cadenceOn;
+      const btn = document.getElementById('cadenceToggleBtn');
+      btn.innerHTML = `<span class="w-2 h-2 rounded-full ${state.cadenceOn ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}"></span> Cadence Anchors: ${state.cadenceOn ? 'ON' : 'OFF'}`;
+      btn.className = state.cadenceOn
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition';
+      renderAll();
+    }
+
+    function openAddEventModal(dateStr) {
+      if (dateStr) document.getElementById('evtDate').value = dateStr;
+      document.getElementById('addEventModal').classList.remove('hidden');
+    }
+    function closeAddEventModal() { document.getElementById('addEventModal').classList.add('hidden'); }
+    function handleAddEvent(e) {
+      e.preventDefault();
+      window.CalendarStore.addEvent({
+        title: document.getElementById('evtTitle').value.trim(),
+        category: document.getElementById('evtCategory').value,
+        date: document.getElementById('evtDate').value,
+        scope: document.getElementById('evtScope').value,
+        notes: document.getElementById('evtNotes').value.trim()
+      });
+      document.getElementById('addEventForm').reset();
+      document.getElementById('evtDate').value = '2026-12-15';
+      closeAddEventModal();
+      renderAll();
+    }
+
+    function openScheduleDrawer() { document.getElementById('scheduleDrawer').classList.remove('hidden'); }
+    function closeScheduleDrawer() { document.getElementById('scheduleDrawer').classList.add('hidden'); }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      if (sb) {
+        sb.classList.toggle('md:hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderShell === 'function') {
+        renderShell('/public/calendar.html', 'Operational Calendar & Commitments');
+      }
+      renderAll();
+    });
+  </script>
+</body>
+</html>

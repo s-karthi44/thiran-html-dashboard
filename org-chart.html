@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran — Org Structure</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <div class="rounded-xl bg-white border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white">Entire Organization 18</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100">Command: 3</span>
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Division Leads: 6</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Supervisors: 2</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-slate-900">QA Mentor (Staff Member)</p>
+              <ul class="mt-2 space-y-1 text-xs text-slate-600 pl-4 list-disc">
+                <li>Muthu Kumar (AI/ML)</li>
+                <li>QA Intern (Web Development)</li>
+                <li>QA Intern 2 (AI/ML)</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <p class="font-bold text-slate-900">QA Mentor 2 (Staff Member)</p>
+              <ul class="mt-2 space-y-1 text-xs text-slate-600 pl-4 list-disc">
+                <li>QA Intern 3 (Data Science)</li>
+                <li>QA Intern 4 (Junior Security Engineer)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script>renderShell('org-chart.html', 'Org Structure');</script>
+</body>
+</html>

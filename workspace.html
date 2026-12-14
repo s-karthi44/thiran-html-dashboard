@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran — Employee / Intern Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[220px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header id="app-header" class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center"></header>
+      <main class="max-w-[1400px] w-full mx-auto p-5 space-y-4">
+        <div class="rounded-xl bg-white border border-slate-200 p-5 flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h2 class="text-base font-bold">Karthikeyan S · Learning Cohort</h2>
+            <p class="text-xs text-slate-500">AI/ML Track · Day 6 of 90 · Lv.3 (315 XP)</p>
+          </div>
+          <button id="chkBtn" onclick="toggleCheck()" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium">Checked In (Active)</button>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-5">
+          <h2 class="text-sm font-bold mb-2">Skill Proficiency Radar (Chart.js)</h2>
+          <div class="h-[240px]"><canvas id="skChart"></canvas></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="shared.js"></script>
+  <script>
+    renderShell('workspace.html', 'Employee & Intern Workspace');
+    let active = true;
+    function toggleCheck() {
+      active = !active;
+      const b = document.getElementById('chkBtn');
+      b.textContent = active ? 'Checked In (Active)' : 'Checked Out';
+      b.className = active ? 'px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium' : 'px-3.5 py-2 rounded-lg bg-slate-700 text-white text-xs font-medium';
+    }
+    new Chart(document.getElementById('skChart'), {
+      type: 'radar',
+      data: { labels: ['Frontend', 'Backend', 'Testing', 'UI/UX', 'DevOps'], datasets: [{ label: 'Proficiency (L1-L5)', data: [4, 3, 5, 4, 2], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.2)' }] },
+      options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 5 } } }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiran by Tarcin — Assignments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 text-[13px] leading-snug">
+  <div class="flex min-h-screen">
+    <aside id="app-sidebar" class="hidden md:flex w-[240px] flex-col border-r border-slate-200 bg-white shrink-0"></aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-500 w-full max-w-md">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Search people, projects, tasks, or type a command...</span>
+          <kbd class="ml-auto px-1.5 py-0.5 text-[10px] rounded bg-white border border-slate-200">⌘K</kbd>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="relative p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-900 leading-tight">TARCIN Admin</p>
+              <p class="text-[11px] text-slate-500 leading-tight">ceo@tarcin.in</p>
+            </div>
+            <div class="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">T</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-[1440px] w-full mx-auto p-5 space-y-4">
+        <!-- Page Header -->
+        <section>
+          <h1 class="text-xl font-bold text-slate-900">Assignments</h1>
+          <p class="text-xs text-slate-500 mt-0.5">8 reporting assignments · 18 members structured · Supervisor assignments &amp; team mapping</p>
+        </section>
+
+        <!-- Row 1: 4 Minimal-3D KPI Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-blue-600 uppercase">REPORTING ASSIGNMENTS</p>
+              <p class="text-2xl font-bold text-slate-900 mt-0.5">8</p>
+              <p class="text-[11px] text-slate-500">18 members structured · Depth 3</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-blue-50 border border-blue-100 shadow-inner flex items-center justify-center text-blue-600"><i data-lucide="git-merge" class="w-5 h-5"></i></div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-emerald-600 uppercase">MAPPING COVERAGE</p>
+              <p id="kpiCov" class="text-2xl font-bold text-slate-900 mt-0.5">67%</p>
+              <p id="kpiCovSub" class="text-[11px] text-slate-500">12 assigned · 18 active</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-emerald-50 border border-emerald-100 shadow-inner flex items-center justify-center text-emerald-600"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+          </div>
+
+          <div onclick="openUnassigned()" class="cursor-pointer rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-amber-600 uppercase">UNASSIGNED QUEUE</p>
+              <p id="kpiUnassigned" class="text-2xl font-bold text-slate-900 mt-0.5">6</p>
+              <p class="text-[11px] text-slate-500">Awaiting supervisor mapping</p>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-amber-50 border border-amber-100 shadow-inner flex items-center justify-center text-amber-600"><i data-lucide="user-plus" class="w-5 h-5"></i></div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold tracking-wider text-violet-600 uppercase">SUPERVISORY SPAN</p>
+              <p class="text-2xl font-bold text-slate-900 mt-0.5">2.5 avg</p>
+              <p class="text-[11px] text-slate-500">Max: 4 team (QA Mentor, vinay)</p>
+            </div>
+            <div class="w-16 h-10"><canvas id="spanSpark"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Row 2: Collapsible Supervisor Span & Mapping Analytics -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">Supervisor Span &amp; Mapping Analytics</span>
+            <button onclick="toggleAna()" id="anaBtn" class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-700">Hide Analytics</button>
+          </div>
+          <div id="anaStrip" class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-12 lg:col-span-7 h-[180px]"><canvas id="spanBarChart"></canvas></div>
+            <div class="col-span-12 lg:col-span-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex justify-between text-xs"><span class="font-semibold text-slate-800">Assignment Readiness</span><span id="readinessText" class="text-slate-500">12 Assigned · 6 Unassigned</span></div>
+              <div id="readinessBar" class="h-2.5 rounded-full bg-amber-200 overflow-hidden flex"><div class="bg-blue-600 h-full" style="width:67%"></div></div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800">Command: 3</span>
+                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Division Leads: 6</span>
+                <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700">Supervisors: 2</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Contributors: 2</span>
+              </div>
+              <button onclick="openPulseModal()" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Launch Sequential Pulse</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary View Switcher Card -->
+        <section class="rounded-2xl bg-white border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setMainView('CANVAS')" id="mvCanvas" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white">Visual Hierarchy Canvas</button>
+            <button onclick="setMainView('TABLE')" id="mvTable" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Supervisor Assignments Table 8</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Click any person card to designate Pod Leads, map subordinates below them, or open Sequential Pulse.</p>
+        </section>
+
+        <!-- View A: Visual Hierarchy Canvas -->
+        <section id="canvasSection" class="space-y-4">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2">
+            <input id="mapSearch" oninput="renderAll()" placeholder="Search by name, designation, department..." class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs outline-none w-full max-w-sm" />
+            <button onclick="openUnassigned()" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 flex items-center gap-2">
+              <span>Unassigned Tray</span>
+              <span id="trayBadge" class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">6</span>
+            </button>
+          </div>
+          <div id="hierarchyGrid" class="rounded-2xl bg-white border border-slate-200 p-5" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 18px 18px;"></div>
+        </section>
+
+        <!-- View B: Supervisor Assignments Table -->
+        <section id="tableSection" class="hidden rounded-2xl bg-white border border-slate-200 overflow-x-auto"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Synced Pill -->
+  <div class="fixed bottom-3 right-4 z-30 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs flex items-center gap-1.5 text-[11px] font-medium text-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-500"></span> All changes synced
+  </div>
+
+  <!-- Mapping & Pod Lead Drawer -->
+  <div id="nodeDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div id="nodeDrawerBody" class="space-y-4"></div>
+    <button onclick="document.getElementById('nodeDrawer').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Close</button>
+  </div>
+
+  <!-- Unassigned Tray Drawer -->
+  <div id="trayDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between">
+    <div class="space-y-3 overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-2"><h3 class="text-sm font-bold">Unassigned Tray</h3><button onclick="document.getElementById('trayDrawer').classList.add('hidden')" class="text-xs text-slate-500">Close</button></div>
+      <div id="trayList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Sequential Pulse Modal -->
+  <div id="pulseModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-3" id="pulseBody"></div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/public/js/assignments-data.js"></script>
+  <script src="/public/js/assignments-visuals.js"></script>
+  <script>
+    renderShell('/public/workforce-mapping.html', 'Workforce Mapping');
+    if (window.lucide) lucide.createIcons();
+
+    let mainView = 'CANVAS';
+
+    function toggleAna() {
+      const hidden = document.getElementById('anaStrip').classList.toggle('hidden');
+      document.getElementById('anaBtn').textContent = hidden ? 'Show Analytics' : 'Hide Analytics';
+    }
+    function setMainView(v) {
+      mainView = v;
+      document.getElementById('mvCanvas').className = v === 'CANVAS' ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white' : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700';
+      document.getElementById('mvTable').className = v === 'TABLE' ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white' : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700';
+      renderAll();
+    }
+    function openUnassigned() { document.getElementById('trayDrawer').classList.remove('hidden'); renderTray(); }
+    function assignFromTray(uId) {
+      const mId = document.getElementById(`tm-${uId}`).value;
+      window.AssignmentsStore.assignUnassigned(uId, mId);
+      renderTray();
+      renderAll();
+    }
+    function renderTray() {
+      const mgrs = window.AssignmentsStore.nodes.filter((n) => n.role === 'STAFF');
+      document.getElementById('trayList').innerHTML = window.AssignmentsStore.unassigned.map((u) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex justify-between"><span class="font-semibold text-xs">${u.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">${u.role}</span></div>
+          <div class="flex gap-1.5">
+            <select id="tm-${u.id}" class="flex-1 px-2 py-1 rounded border border-slate-200 text-xs">${mgrs.map((m) => `<option value="${m.id}">${m.name}</option>`).join('')}</select>
+            <button onclick="assignFromTray('${u.id}')" class="px-2.5 py-1 rounded bg-blue-600 text-white text-xs font-medium">Assign</button>
+          </div>
+        </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">All members mapped!</p>';
+    }
+    function openNode(id) {
+      const n = window.AssignmentsStore.nodes.find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById('nodeDrawerBody').innerHTML = `
+        <div class="border-b border-slate-200 pb-3"><p class="text-sm font-bold">${n.name}</p><p class="text-xs text-slate-500">${n.designation} · ${n.domain}</p></div>
+        <div class="space-y-3 text-xs">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+            <span class="font-semibold">Designate as Pod Lead</span>
+            <input type="checkbox" ${n.podLead ? 'checked' : ''} onchange="window.AssignmentsStore.togglePodLead('${n.id}'); renderAll();" />
+          </label>
+          <button onclick="document.getElementById('nodeDrawer').classList.add('hidden'); openPulseModal();" class="w-full py-2 rounded-xl bg-blue-600 text-white font-semibold">Open Sequential Pulse</button>
+        </div>`;
+      document.getElementById('nodeDrawer').classList.remove('hidden');
+    }
+    function openPulseModal() {
+      const u = window.AssignmentsStore.unassigned[0];
+      const mgrs = window.AssignmentsStore.nodes.filter((n) => n.role === 'STAFF');
+      document.getElementById('pulseBody').innerHTML = u ? `
+        <h3 class="text-sm font-bold text-slate-900">Sequential Pulse (${window.AssignmentsStore.unassigned.length} left)</h3>
+        <p class="text-xs text-slate-600">Assign supervisor for <strong>${u.name}</strong> (${u.designation})</p>
+        <select id="pulseMgr" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">${mgrs.map((m) => `<option value="${m.id}">${m.name}</option>`).join('')}</select>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="document.getElementById('pulseModal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs">Close</button>
+          <button onclick="window.AssignmentsStore.assignUnassigned('${u.id}', document.getElementById('pulseMgr').value); openPulseModal(); renderAll();" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Assign &amp; Next</button>
+        </div>` : `<p class="text-xs text-slate-600">All members are mapped!</p><button onclick="document.getElementById('pulseModal').classList.add('hidden')" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs">Done</button>`;
+      document.getElementById('pulseModal').classList.remove('hidden');
+    }
+
+    function renderAll() {
+      const nodes = window.AssignmentsStore.nodes;
+      const unCnt = window.AssignmentsStore.unassigned.length;
+      const tot = nodes.length + unCnt;
+      const pct = Math.round((nodes.length / (tot || 1)) * 100);
+      document.getElementById('kpiCov').textContent = `${pct}%`;
+      document.getElementById('kpiCovSub').textContent = `${nodes.length} assigned · ${tot} active`;
+      document.getElementById('kpiUnassigned').textContent = unCnt;
+      document.getElementById('trayBadge').textContent = unCnt;
+      document.getElementById('readinessText').textContent = `${nodes.length} Assigned · ${unCnt} Unassigned`;
+
+      window.AssignmentsVisuals.renderSpanSparkline();
+      window.AssignmentsVisuals.renderSpanStackedBar(nodes);
+
+      const q = document.getElementById('mapSearch').value.toLowerCase();
+      const visible = nodes.filter((n) => !q || `${n.name} ${n.designation} ${n.domain}`.toLowerCase().includes(q));
+
+      if (mainView === 'CANVAS') {
+        document.getElementById('canvasSection').classList.remove('hidden');
+        document.getElementById('tableSection').classList.add('hidden');
+        const roots = visible.filter((n) => !n.managerId || !visible.some((p) => p.id === n.managerId));
+        document.getElementById('hierarchyGrid').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-6">${roots.map((r) => {
+          const kids = visible.filter((c) => c.managerId === r.id);
+          return `<div class="space-y-3">
+            <div onclick="openNode('${r.id}')" class="rounded-xl bg-white border border-slate-200 border-t-4 border-t-slate-900 p-3.5 shadow-xs cursor-pointer hover:-translate-y-0.5 transition">
+              <div class="flex justify-between items-center"><span class="font-bold text-xs">${r.name}</span>${r.podLead ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-bold">Pod Lead</span>' : ''}</div>
+              <p class="text-[11px] text-slate-500">${r.designation}</p>
+            </div>
+            ${kids.length ? `<div class="pl-4 border-l-2 border-blue-200 space-y-2">${kids.map((c) => `
+              <div onclick="openNode('${c.id}')" class="rounded-xl bg-white border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-xs cursor-pointer">
+                <div class="flex justify-between items-center"><span class="font-bold text-xs">${c.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${c.role}</span></div>
+                <p class="text-[11px] text-slate-500">${c.designation}</p>
+              </div>`).join('')}</div>` : ''}
+          </div>`;
+        }).join('')}</div>`;
+      } else {
+        document.getElementById('canvasSection').classList.add('hidden');
+        document.getElementById('tableSection').classList.remove('hidden');
+        document.getElementById('tableSection').innerHTML = `<table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 border-b border-slate-200"><tr><th class="py-2.5 px-4">SUPERVISOR</th><th class="py-2.5 px-4">POD LEAD</th><th class="py-2.5 px-4">STAFF</th><th class="py-2.5 px-4">INTERNS</th><th class="py-2.5 px-4">TOTAL SPAN</th><th class="py-2.5 px-4 text-right">ACTIONS</th></tr></thead><tbody>${nodes.map((n) => `<tr class="border-b border-slate-100"><td class="py-2.5 px-4 font-semibold">${n.name}</td><td class="py-2.5 px-4">${n.podLead ? 'Yes' : 'No'}</td><td class="py-2.5 px-4">${n.staffCount}</td><td class="py-2.5 px-4">${n.internCount}</td><td class="py-2.5 px-4 font-bold">${n.staffCount + n.internCount}</td><td class="py-2.5 px-4 text-right"><button onclick="openNode('${n.id}')" class="px-2.5 py-1 rounded border border-slate-200 text-[11px]">Map Team</button></td></tr>`).join('')}</tbody></table>`;
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
